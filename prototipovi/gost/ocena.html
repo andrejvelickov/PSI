@@ -1,0 +1,64 @@
+<!--Алекса Секулић-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocena</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f7f7f7;
+    }
+
+    /* Top stripe (title bar) */
+    header {
+        background-color: #d5d500;
+        color: white;
+        padding: 15px 20px;
+        font-size: 1.5em;
+        font-weight: bold;
+        text-align: center;
+        border-bottom: 1px solid #000;
+    }
+
+</style>
+</head>
+<body>
+<header>
+    BarAssistant - Gost
+</header>
+
+<main style="max-width: 700px; margin: 40px auto; text-align: center;">
+    <div style="font-size: 2.5em; font-weight: bold; margin-bottom: 30px; margin-top: 70px;">
+        Ocenite zadovoljstvo uslugom:
+    </div>
+    <div id="stars" style="font-size: 6em; cursor: pointer;">
+        <span class="star" data-value="1">&#9734;</span>
+        <span class="star" data-value="2">&#9734;</span>
+        <span class="star" data-value="3">&#9734;</span>
+        <span class="star" data-value="4">&#9734;</span>
+        <span class="star" data-value="5">&#9734;</span>
+    </div>
+    <script>
+        const stars = document.querySelectorAll('.star');
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                const val = parseInt(this.getAttribute('data-value'));
+                stars.forEach((s, i) => {
+                    s.innerHTML = i < val ? '&#9733;' : '&#9734;';
+                    s.style.color = i < val ? '#d5d500' : '#000';
+                });
+            });
+        });
+    </script>
+    <a href="racun.html">
+        <button style="padding: 8px 24px; font-size: 2em; font-weight: bold; background-color: #d5d500; color: white; border: 1px solid #000000; border-radius: 6px; cursor: pointer; margin-top: 40px;">
+            Potvrdi
+        </button>
+    </a>
+</main>
+
+</body>
+</html>

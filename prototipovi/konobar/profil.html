@@ -1,0 +1,133 @@
+<!--Алекса Секулић-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Top stripe */
+    header {
+        background-color: #00a300;
+        color: white;
+        padding: 15px 20px;
+        font-size: 1.5em;
+        font-weight: bold;
+        position: relative;
+        border-bottom: 1px solid #000;
+    }
+
+    .logout-btn {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #fff;
+        color: #00a300;
+        border: none;
+        padding: 8px 8px;
+        border-radius: 4px;
+        font-size: 1em;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.2s;
+        border: 1px solid #000;
+    }
+
+    .logout-btn:hover {
+        background: #ffe5e5;
+    }
+
+    /* Layout container */
+    .container {
+        display: flex;
+    }
+
+    /* Sidebar */
+    nav {
+        width: 200px;
+        background-color: #f0f0f0;
+        padding-top: 20px;
+        height: 100vh; /* full height */
+        box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+        display: block;
+        padding: 10px 20px;
+        color: black;
+        text-decoration: none;
+        border-bottom: 1px solid #d3d3d3;
+    }
+
+    nav a:last-child {
+        border-bottom: none;
+    }
+
+    nav a:hover {
+        background-color: #ddd;
+    }
+
+    /* Main content */
+    main {
+        flex-grow: 1;
+        padding: 20px 20px 20px 40px;
+        background-color: white;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    BarAssistant - Konobar
+    <a href="../prijava/prijava.html">
+        <button class="logout-btn">ODJAVI SE</button>
+    </a>
+</header>
+
+<div class="container">
+    <nav>
+        <a href="profil.html">Profil</a>
+        <a href="raspored.html">Pregled smena</a>
+        <a href="stolovi.html">Pregled stolova</a>
+    </nav>
+
+    <main>
+        <h2>Dobrodošli</h2>
+        <p>Podaci o profilu:</p>
+        <table style="border-collapse: collapse; margin-top: 20px;">
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">Ime</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Dražen</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">Prezime</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">Drašković</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">Email</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">drazen.draskovic@etf.bg.ac.rs</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">Korisničko ime</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">drazen_inzenjer</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">Broj recenzija</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">26</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">Prosečna ocena</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">4.8 / 5</td>
+            </tr>
+        </table>
+    </main>
+</div>
+
+</body>
+</html>

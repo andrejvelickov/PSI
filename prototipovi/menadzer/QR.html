@@ -1,0 +1,128 @@
+<!--Алекса Секулић-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Top stripe */
+    header {
+        background-color: #a30000;
+        color: white;
+        padding: 15px 20px;
+        font-size: 1.5em;
+        font-weight: bold;
+        position: relative;
+        border-bottom: 1px solid #000;
+    }
+
+    .logout-btn {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #fff;
+        color: #a30000;
+        border: none;
+        padding: 8px 8px;
+        border-radius: 4px;
+        font-size: 1em;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.2s;
+        border: 1px solid #000;
+    }
+
+    .logout-btn:hover {
+        background: #ffe5e5;
+    }
+
+    /* Layout container */
+    .container {
+        display: flex;
+    }
+
+    /* Sidebar */
+    nav {
+        width: 200px;
+        background-color: #f0f0f0;
+        padding-top: 20px;
+        height: 100vh; /* full height */
+        box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+        display: block;
+        padding: 10px 20px;
+        color: black;
+        text-decoration: none;
+        border-bottom: 1px solid #d3d3d3;
+    }
+
+    nav a:last-child {
+        border-bottom: none;
+    }
+
+    nav a:hover {
+        background-color: #ddd;
+    }
+
+    /* Main content */
+    main {
+        flex-grow: 1;
+        padding: 20px 20px 20px 40px;
+        background-color: white;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    BarAssistant - Menadžer
+    <a href="../prijava/prijava.html">
+        <button class="logout-btn">ODJAVI SE</button>
+    </a>
+</header>
+
+<div class="container">
+    <nav>
+        <a href="profil.html">Profil</a>
+        <a href="dostava.html">Pregled dostava</a>
+        <a href="rezervacija.html">Pregled rezervacija</a>
+        <a href="raspored.html">Pregled rasporeda po smenama</a>
+        <a href="stanje.html">Pregled stanja artikala</a>
+        <a href="statistika.html">Pregled statistike</a>
+        <a href="QR.html">Generisanje QR koda</a>
+    </nav>
+
+    <main>
+        <p>
+            Broj stola:<br>
+            <select style="padding: 8px; font-size: 1em; margin-top: 5px;">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>9</option>
+                <option>10</option>
+                <option>11</option>
+            </select>
+        </p>
+        <button type="button" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
+            Generiši
+        </button>
+    </main>
+</div>
+
+</body>
+</html>
