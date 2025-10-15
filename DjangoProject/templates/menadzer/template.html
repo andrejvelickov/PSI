@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/menadzer/style.css' %}">
+</head>
+<body>
+
+<header>
+    BarAssistant - Menadžer
+    <form action="{% url 'odjava' %}">
+        <button type="submit" class="logout-btn">Odjavi se</button>
+    </form>
+</header>
+
+<div class="container">
+    <nav>
+        <a href="#">Profil</a>
+        <a href="#">Pregled dostava</a>
+        <a href="#">Pregled rezervacija</a>
+        <a href="#">Pregled rasporeda po smenama</a>
+        <a href="#">Pregled stanja artikala</a>
+        <a href="#">Pregled statistike</a>
+        <a href="#">Generisanje QR koda</a>
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</div>
+
+</body>
+</html>

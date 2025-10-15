@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/konobar/style.css' %}">
+</head>
+<body>
+
+<header>
+    BarAssistant - Konobar
+    <form action="{% url 'odjava' %}">
+        <button type="submit" class="logout-btn">Odjavi se</button>
+    </form>
+</header>
+
+<div class="container">
+    <nav>
+        <a href="#">Profil</a>
+        <a href="#">Pregled smena</a>
+        <a href="#">Pregled stolova</a>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/admin/style.css' %}">
+</head>
+<body>
+
+<header>
+    BarAssistant - Administrator
+    <form action="{% url 'odjava' %}">
+        <button type="submit" class="logout-btn">Odjavi se</button>
+    </form>
+</header>
+
+<div class="container">
+    <nav>
+        <a href="#">Profil</a>
+        <a href="#">Pregled zaposlenih</a>
+        <a href="#">Pregled artikala</a>
+        <a href="#">Pregled tipova artikala</a>
+        <a href="#">Pregled rasporeda stolova</a>
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</div>
+
+</body>
+</html>
