@@ -6,8 +6,9 @@ class Zaposleni(models.Model):
     """
     vrednosti za tip: 'K' - konobar, 'M' - menadzer, 'A' - admin
     ocena je null za sve koji nisu konobari
+    iz user-a se pristupa zaposlenom preko polja zap
     """
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='zap')
     tip = models.CharField(max_length=1)
     ocena = models.FloatField(null=True, blank=True)
     def __str__(self):

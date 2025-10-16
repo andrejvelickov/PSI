@@ -12,25 +12,6 @@ header {
     position: relative;
 }
 
-.logout-btn {
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: #fff;
-    color: #a30000;
-    padding: 8px 8px;
-    border-radius: 4px;
-    font-size: 1em;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background 0.2s;
-}
-
-.logout-btn:hover {
-    background: #ffe5e5;
-}
-
 .container {
     display: flex;
 }

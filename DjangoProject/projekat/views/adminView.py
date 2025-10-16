@@ -2,7 +2,7 @@ from django.shortcuts import render
 
 
 def admin(request):
-    return render(request)
+    return render(request, 'admin/template.html')
 
 def zaposleni(request):
     return render(request)

@@ -11,20 +11,18 @@
 
 <header>
     BarAssistant - Menadžer
-    <form action="{% url 'odjava' %}">
-        <button type="submit" class="logout-btn">Odjavi se</button>
-    </form>
 </header>
 
 <div class="container">
     <nav>
-        <a href="#">Profil</a>
-        <a href="#">Pregled dostava</a>
-        <a href="#">Pregled rezervacija</a>
-        <a href="#">Pregled rasporeda po smenama</a>
-        <a href="#">Pregled stanja artikala</a>
-        <a href="#">Pregled statistike</a>
-        <a href="#">Generisanje QR koda</a>
+        <a href="{% url 'menadzer' %}">Profil</a>
+        <a href="{% url 'dostave' %}">Pregled dostava</a>
+        <a href="{% url 'rezervacije' %}">Pregled rezervacija</a>
+        <a href="{% url 'raspored_po_smenama' %}">Pregled rasporeda po smenama</a>
+        <a href="{% url 'stanje_artikala' %}">Pregled stanja artikala</a>
+        <a href="{% url 'statistika' %}">Pregled statistike</a>
+        <a href="{% url 'qr_kod' %}">Generisanje QR koda</a>
+        <a href="{% url 'odjava' %}">Odjavi se</a>
     </nav>
 
     <main>

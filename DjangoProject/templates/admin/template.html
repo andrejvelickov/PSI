@@ -11,18 +11,16 @@
 
 <header>
     BarAssistant - Administrator
-    <form action="{% url 'odjava' %}">
-        <button type="submit" class="logout-btn">Odjavi se</button>
-    </form>
 </header>
 
 <div class="container">
     <nav>
-        <a href="#">Profil</a>
-        <a href="#">Pregled zaposlenih</a>
-        <a href="#">Pregled artikala</a>
-        <a href="#">Pregled tipova artikala</a>
-        <a href="#">Pregled rasporeda stolova</a>
+        <a href="{% url 'admin' %}">Profil</a>
+        <a href="{% url 'zaposleni' %}">Pregled zaposlenih</a>
+        <a href="{% url 'artikli' %}">Pregled artikala</a>
+        <a href="{% url 'tipovi_artikala' %}">Pregled tipova artikala</a>
+        <a href="{% url 'raspored_stolova' %}">Pregled rasporeda stolova</a>
+        <a href="{% url 'odjava' %}">Odjavi se</a>
     </nav>
 
     <main>

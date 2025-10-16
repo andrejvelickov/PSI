@@ -11,16 +11,14 @@
 
 <header>
     BarAssistant - Konobar
-    <form action="{% url 'odjava' %}">
-        <button type="submit" class="logout-btn">Odjavi se</button>
-    </form>
 </header>
 
 <div class="container">
     <nav>
-        <a href="#">Profil</a>
-        <a href="#">Pregled smena</a>
-        <a href="#">Pregled stolova</a>
+        <a href="{% url 'konobar' %}">Profil</a>
+        <a href="{% url 'smene' %}">Pregled smena</a>
+        <a href="{% url 'stolovi' %}">Pregled stolova</a>
+        <a href="{% url 'odjava' %}">Odjavi se</a>
     </nav>
 
     <main>
