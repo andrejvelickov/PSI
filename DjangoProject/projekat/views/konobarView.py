@@ -1,5 +1,6 @@
 from django.shortcuts import render
 
+from projekat.views.utils import redirect_by_role
 
 def konobar(request):
     return render(request)

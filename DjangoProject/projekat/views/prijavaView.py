@@ -6,6 +6,8 @@ from django.contrib.auth.models import User
 from django.core.mail import send_mail
 from django.shortcuts import render, redirect
 
+from projekat.views.utils import redirect_by_role
+
 
 def prijava(request):
     if request.user.is_authenticated:
@@ -40,15 +42,6 @@ def restauracija(request):
             msg = 'Nepostojeca email adresa'
             return render(request, 'prijava/restauracija.html', context={'msg': msg, 'success': False})
     return render(request, 'prijava/restauracija.html', context={'msg': msg, 'success': True})
-
-def redirect_by_role(user):
-    if user.zap.tip == 'K':
-        nexturl = 'konobar'
-    elif user.zap.tip == 'M':
-        nexturl = 'menadzer'
-    else:
-        nexturl = 'admin'
-    return redirect(nexturl)
 
 def reset_password(user):
     alphabet = string.ascii_letters + string.digits

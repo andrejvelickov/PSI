@@ -1,7 +1,12 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 
+from projekat.views.utils import redirect_by_role
 
 def admin(request):
+    if not request.user.is_authenticated:
+        return redirect('prijava')
+    if request.user.zap.tip != 'A':
+        return redirect_by_role(request.user)
     return render(request, 'admin/template.html')
 
 def zaposleni(request):
