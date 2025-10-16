@@ -5,12 +5,10 @@ from django.db import models
 class Zaposleni(models.Model):
     """
     vrednosti za tip: 'K' - konobar, 'M' - menadzer, 'A' - admin
-    ocena je null za sve koji nisu konobari
     iz user-a se pristupa zaposlenom preko polja zap
     """
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='zap')
     tip = models.CharField(max_length=1)
-    ocena = models.FloatField(null=True, blank=True)
     def __str__(self):
         return self.user.first_name + ' ' + self.user.last_name
     class Meta:
@@ -95,3 +93,11 @@ class Stavka(models.Model):
     cena = models.IntegerField()
     class Meta:
         db_table = 'stavka'
+
+
+class Recenzija(models.Model):
+    racun = models.ForeignKey(Racun, on_delete=models.CASCADE)
+    konobar = models.ForeignKey(Zaposleni, on_delete=models.CASCADE)
+    ocena = models.FloatField()
+    class Meta:
+        db_table = 'recenzija'

@@ -1,0 +1,27 @@
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: large;
+}
+
+th, td {
+    padding: 16px 8px;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #eaeaea;
+    font-weight: bold;
+    font-size: x-large;
+    border-bottom: 3px solid #d5d500;
+    height: 56px;
+}
+
+td {
+    font-size: large;
+}
+
+table tr:nth-child(odd) td {
+    background-color: #eaeaea;
+}

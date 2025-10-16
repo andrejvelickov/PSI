@@ -1,0 +1,39 @@
+{% extends 'gost/template.html' %}
+{% load static %}
+{% block title %}Račun{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/gost/karta_pica.css' %}">
+    <link rel="stylesheet" href="{% static 'css/gost/racun.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div id="konobar">
+        Konobar: {{ konobar.user.first_name }} {{ konobar.user.last_name }}
+    </div>
+
+    <table>
+        <tr>
+            <th>Naziv</th>
+            <th>Količina</th>
+            <th>Jedinična<br>cena</th>
+            <th>Cena</th>
+        </tr>
+        {% for stavka in stavke %}
+            <tr>
+                <td>{{ stavka.artikal.naziv }}</td>
+                <td>{{ stavka.kolicina }}</td>
+                <td>{{ stavka.artikal.cena }} RSD</td>
+                <td>{{ stavka.cena }} RSD</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <div id="sekcija">
+        <div id="iznos">
+            Ukupno: {{ ukupno }} RSD
+        </div>
+        <form action="{% url 'oceni_nas' %}">
+            <button type="submit">Oceni nas!</button>
+        </form>
+    </div>
+{% endblock %}

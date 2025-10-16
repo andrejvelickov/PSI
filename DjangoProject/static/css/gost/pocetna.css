@@ -1,0 +1,29 @@
+#naslov {
+    text-align: center;
+    font-size: 3em;
+}
+
+#naziv {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 4em;
+}
+
+#sekcija {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 20vh;
+    gap: 32px;
+}
+
+button[type='submit'] {
+    padding: 16px 32px;
+    font-size: 1.2em;
+    font-weight: bold;
+    background-color: #d5d500;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
