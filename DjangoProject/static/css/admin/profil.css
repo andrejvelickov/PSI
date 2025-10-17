@@ -1,0 +1,22 @@
+table.border {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 35%;
+    max-width: 500px;
+    margin: 20px 0;
+}
+
+table.border td {
+    padding: 8px 4px;
+    border: 1px solid lightgrey;
+    font-size: 1.1em;
+    word-wrap: break-word;
+}
+
+img{
+    height: 150px;
+    width: 150px;
+    border-style: solid;
+    border-color: lightgrey;
+    border-width: 1px;
+}
