@@ -1,0 +1,48 @@
+{% extends 'admin/template.html' %}
+{% load static %}
+{% block title %}Pregled zaposlenih{% endblock %}
+{% block styles %}
+     <link rel="stylesheet" href="{% static 'css/admin/style.css' %}">
+     <link rel="stylesheet" href="{% static 'css/admin/zaposleni.css' %}">
+{% endblock %}
+{% block content %}
+
+    <table>
+        <th>Identifikator</th>
+        <th>Ime</th>
+        <th>Prezime</th>
+        <th>Email</th>
+        <th>Korisničko ime</th>
+        <th>Tip</th>
+        <th>Ocena</th>
+        {% for z in zaposleni %}
+        <tr>
+            <td class="td1">{{ z.id }}</td>
+            <td class="td1">{{ z.ime }}</td>
+            <td class="td1">{{ z.prezime }}</td>
+            <td class="td1">{{ z.email }}</td>
+            <td class="td1">{{ z.korisnicko_ime }}</td>
+            <td>
+                <select>
+                    <option value="A" {% if z.tip == 'A' %} selected {% endif %}>A</option>
+                    <option value="M" {% if z.tip == 'M' %} selected {% endif %}>M</option>
+                    <option value="K" {% if z.tip == 'K' %} selected {% endif %}>K</option>
+                </select>
+            </td>
+            <td>{{ z.ocena }}</td>
+            <td>
+                <button type="button">
+                    <img src="/static/images/trash.png" alt="Obriši" style="width: 32px; height: 32px;">
+                </button>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'dodaj_zaposlenog' %}">
+        <button type="button" class="add-button">
+            Dodaj novog zaposlenog
+        </button>
+    </a>
+
+{% endblock %}

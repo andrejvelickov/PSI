@@ -16,7 +16,7 @@
     <div class="login-box">
         <h2>Prijava</h2>
         <form method="post">
-        {% csrf_token %}
+            {% csrf_token %}
             <input type="text" placeholder="Korisničko ime" name="username" required>
             <input type="password" placeholder="Lozinka" name="password" required>
             {% if error %}
