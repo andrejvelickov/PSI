@@ -8,11 +8,11 @@
     <div id="naslov">Dobrodošli u</div>
     <div id="naziv">{{ ime }}</div>
     <div id="sekcija">
-        <form action="{% url 'karta_pica' %}" method="get">
-            <button type="submit">Pregled karte pića</button>
-        </form>
-        <form action="{% url 'racunGost' %}" method="get">
-            <button type="submit">Pregled računa</button>
-        </form>
+        <a href="{% url 'karta_pica' %}">
+            <button>Pregled karte pića</button>
+        </a>
+        <a href="{% url 'racun_gost' id %}">
+            <button {% if not id %}disabled{% endif %}>Pregled računa</button>
+        </a>
     </div>
 {% endblock %}

@@ -1,0 +1,43 @@
+.rating-container {
+    text-align: center;
+    margin-top: 70px;
+    font-family: Arial, sans-serif;
+}
+
+.rating-title {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+#stars {
+    font-size: 6em;
+    cursor: pointer;
+}
+
+.star {
+    color: #000;
+    transition: color 0.2s ease;
+}
+
+.confirm-btn {
+    padding: 8px 24px;
+    font-size: 2em;
+    font-weight: bold;
+    background-color: #d5d500;
+    color: white;
+    border: 1px solid #000;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 40px;
+    transition: background-color 0.2s ease;
+}
+
+.confirm-btn:hover:enabled {
+    background-color: #c0c000;
+}
+
+.confirm-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}

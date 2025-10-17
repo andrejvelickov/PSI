@@ -21,7 +21,7 @@ table tr:last-child td {
     font-weight: bold;
 }
 
-button[type='submit'] {
+button {
     padding: 16px 24px;
     font-size: 1em;
     font-weight: bold;

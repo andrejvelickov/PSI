@@ -18,7 +18,7 @@
     gap: 32px;
 }
 
-button[type='submit'] {
+button {
     padding: 16px 32px;
     font-size: 1.2em;
     font-weight: bold;

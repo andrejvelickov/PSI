@@ -62,6 +62,7 @@ urlpatterns = [
 
     path('gost/', pocetna, name='pocetna'),
     path('gost/karta_pica/', karta_pica, name='karta_pica'),
-    path('gost/racun/', racunGost, name='racunGost'),
+    path('gost/racun/<int:id>/', racun_gost, name='racun_gost'),
     path('gost/oceni_nas/', oceni_nas, name='oceni_nas'),
+    path('ulaz/<int:id>/', ulaz, name='ulaz'),
 ]
