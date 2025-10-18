@@ -1,9 +1,9 @@
 from django.contrib.auth.models import User
 from django.db.models import Avg
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 
-from projekat.forms import ZaposleniForm
-from projekat.models import Zaposleni, Recenzija
+from projekat.forms import ZaposleniForm, ArtikalForm
+from projekat.models import Zaposleni, Recenzija, Artikal
 from projekat.views.utils import redirect_by_role
 
 def admin(request):
@@ -12,12 +12,21 @@ def admin(request):
     if request.user.zap.tip != 'A':
         return redirect_by_role(request.user)
     return render(request, 'admin/profil.html')
+    return render(request, 'admin/profil.html')
 
 def zaposleni(request):
     if not request.user.is_authenticated:
         return redirect('prijava')
+
     if request.user.zap.tip != 'A':
         return redirect_by_role(request.user)
+
+    if request.method == "POST":
+        id = request.POST.get('id')
+        if id:
+            zaposleni = get_object_or_404(Zaposleni, id=id)
+            zaposleni.delete()
+            return redirect('zaposleni')
 
     zaposleni = Zaposleni.objects.all()
     zaposleni_lista = []
@@ -44,14 +53,13 @@ def zaposleni(request):
 def dodaj_zaposlenog(request):
     if not request.user.is_authenticated:
         return redirect('prijava')
-    # Samo admin može da dodaje zaposlenog
-    if not hasattr(request.user, 'zap') or request.user.zap.tip != 'A':
-        return redirect('neki_url_za_redirekciju')
+
+    if request.user.zap.tip != 'A':
+        return redirect_by_role(request.user)
 
     if request.method == 'POST':
         form = ZaposleniForm(request.POST)
         if form.is_valid():
-            # Kreiraj User i Zaposleni objekat
             data = form.cleaned_data
             user = User.objects.create_user(
                 username=data['username'],
@@ -60,22 +68,91 @@ def dodaj_zaposlenog(request):
                 email=data['email'],
                 password=data['password']
             )
-            # Zaposleni objekat
             Zaposleni.objects.create(user=user, tip=data['tip'])
-            return redirect('pregled_zaposlenih')  # posle čuvanja redirektuje
+            return redirect('zaposleni')
     else:
-        form = ZaposleniForm()  # instanca prazne forme za GET zahtev
+        form = ZaposleniForm()
 
     return render(request, 'admin/dodaj_zaposlenog.html', {'form': form})
 
 def artikli(request):
-    return render(request)
+    if not request.user.is_authenticated:
+        return redirect('prijava')
+
+    if request.user.zap.tip != 'A':
+        return redirect_by_role(request.user)
+
+    artikli = Artikal.objects.all()
+    artikli_lista = []
+    for a in artikli:
+
+        artikli_lista.append({
+            'id': a.id,
+            'naziv': a.naziv,
+            'tip': a.tip_artikla,
+            'cena': a.cena
+        })
+
+    return render(request, 'admin/artikal.html', {'artikli': artikli_lista})
 
 def dodaj_artikal(request):
-    return render(request)
+    if not request.user.is_authenticated:
+        return redirect('prijava')
+
+    if request.user.zap.tip != 'A':
+        return redirect_by_role(request.user)
+
+    if request.method == 'POST':
+        form = ArtikalForm(request.POST)
+        if form.is_valid():
+            data = form.cleaned_data
+            Artikal.objects.create(tip_artikla=data['tip'], naziv=data['naziv'], cena=data['cena'],kolicina_na_stanju=0)
+            return redirect('artikli')
+    else:
+        form = ArtikalForm()
+
+    return render(request, 'admin/dodaj_artikal.html', {'form': form})
 
 def promeni_cenu(request):
-    return render(request)
+    if not request.user.is_authenticated:
+        return redirect('prijava')
+
+    if request.user.zap.tip != 'A':
+        return redirect_by_role(request.user)
+
+    if request.method == 'POST' and 'nova_cena' in request.POST:
+        id = request.POST.get('id')
+        nova_cena = request.POST.get('nova_cena')
+
+        try:
+            artikal = Artikal.objects.get(id=id)
+        except Artikal.DoesNotExist:
+            return render(request, 'admin/artikli.html', {'error': 'Artikal nije pronađen.'})
+
+        # Validacija cene
+        if not nova_cena or nova_cena.strip() == "":
+            return render(request, 'admin/promeni_cenu.html', {
+                'artikal': artikal,
+                'error': 'Molimo unesite novu cenu.'
+            })
+
+        artikal.cena = nova_cena
+        artikal.save()
+        return redirect('artikli')
+
+    elif request.method == 'POST':
+        id = request.POST.get('id')
+        try:
+            artikal = Artikal.objects.get(id=id)
+        except Artikal.DoesNotExist:
+            return redirect('artikli')
+        return render(request, 'admin/promeni_cenu.html', {'artikal': artikal})
+
+    else:
+        id = request.GET.get('id')
+        artikal = Artikal.objects.filter(id=id).first()
+        return render(request, 'admin/promeni_cenu.html', {'artikal': artikal})
+
 
 def tipovi_artikala(request):
     return render(request)

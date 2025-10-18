@@ -1,0 +1,98 @@
+
+th {
+    background-color: #0000a3;
+    color: white;
+    font-weight: 600;
+    font-size: 1em;
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+
+td {
+    padding: 8px 10px;
+    font-size: 1em;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid #ccc;
+}
+
+table {
+    border-collapse: collapse;
+    width: 60%;
+    max-width: 800px;
+    margin: 20px 0 20px 40px;
+    font-family: Arial, sans-serif;
+}
+
+
+table tr:hover {
+    background-color: #f2f2f2;
+}
+
+td select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.table-button {
+    padding: 6px 12px;
+    font-size: 1em;
+    font-weight: 700;
+    background-color: #0000a3;
+    color: white;
+    border: 1px solid #000;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.table-button:hover {
+    background-color: #00008b;
+    transform: scale(1.05);
+}
+
+table button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+table button img {
+    width: 34px;
+    height: 34px;
+    border: none;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.2s ease-in-out;
+}
+
+table button img:hover {
+    transform: scale(1.15);
+}
+
+.add-button {
+    padding: 10px 22px;
+    font-size: 1em;
+    font-weight: bold;
+    background-color: #0000a3;
+    color: white;
+    border: 1px solid #000;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 20px 0 20px 40px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.add-button:hover {
+    background-color: #00008b;
+    transform: scale(1.05);
+}

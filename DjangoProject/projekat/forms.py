@@ -1,5 +1,7 @@
 from django import forms
 
+from projekat.models import TipArtikla
+
 TIP_ZAPOSLENOG_CHOICES = [
     ('K', 'Konobar'),
     ('M', 'Menadžer'),
@@ -45,5 +47,30 @@ class ZaposleniForm(forms.Form):
         choices=TIP_ZAPOSLENOG_CHOICES,
         widget=forms.RadioSelect,
         required=True,
+        error_messages={'required': 'Molimo izaberite tip zaposlenog.'}
+    )
+
+class ArtikalForm(forms.Form):
+    naziv = forms.CharField(
+        label='Naziv',
+        required=True,
+        widget=forms.TextInput(attrs={'style':'padding:8px; font-size:1em; width:200px;'}),
+        error_messages={'required': 'Molimo unesite naziv artikla.'}
+    )
+
+    cena=forms.IntegerField(
+        label='Cena',
+        required=True,
+        min_value=0,
+        widget=forms.NumberInput(attrs={'style':'padding:8px; font-size:1em; width:200px;'}),
+        error_messages={'required': 'Molimo unesite jedinicnu cenu artikla.'}
+    )
+
+
+    tip = forms.ModelChoiceField(
+        label='Tip artikla',
+        required=True,
+        queryset=TipArtikla.objects.all(),
+        widget=forms.Select(attrs={'style': 'padding:8px; font-size:1em; width:200px; margin-top:5px;'}),
         error_messages={'required': 'Molimo izaberite tip zaposlenog.'}
     )
