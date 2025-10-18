@@ -1,0 +1,23 @@
+{% extends 'menadzer/template.html' %}
+{% load static %}
+{% block title %}QR kod{% endblock %}
+{% block styles %}
+<link rel="stylesheet"  href="{% static 'css/menadzer/qr_kod.css' %}">
+{% endblock %}
+{% block content %}
+    <form method="post">
+    {% csrf_token %}
+        <p>
+            Broj stola:<br>
+            <select name="sto_id">
+                {% for sto in stolovi %}
+                    <option value="{{ sto.id }}">{{ sto.id }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <button type="submit">Generiši</button>
+    </form>
+    {% if qr %}
+        <img src="data:image/png;base64,{{ qr }}" alt="QR Kod">
+    {% endif %}
+{% endblock %}

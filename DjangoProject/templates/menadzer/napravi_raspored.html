@@ -1,0 +1,35 @@
+{% extends 'menadzer/template.html' %}
+
+{% block title %}Napravi raspored{% endblock %}
+
+{% block content %}
+<main>
+    <table style="border-collapse: collapse;">
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;"></td>
+            {% for _ in "1234567"|make_list %}
+            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">18.08.2025.</td>
+            {% endfor %}
+        </tr>
+
+        {% for shift in shifts %}
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">{{ shift }}</td>
+            {% for _ in "1234567"|make_list %}
+            <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+                <a href="{% url 'dodaj_konobara' %}">
+                    <button type="button" style="padding: 5px 10px; font-size: 1em; font-weight: bold;">+</button>
+                </a>
+            </td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'raspored_po_smenama' %}">
+        <button type="button" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
+            Sačuvaj
+        </button>
+    </a>
+</main>
+{% endblock %}

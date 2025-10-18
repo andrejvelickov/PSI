@@ -1,0 +1,36 @@
+{% extends 'menadzer/template.html' %}
+
+{% block title %}Stanje{% endblock %}
+
+{% block content %}
+<main style="padding: 20px 20px 20px 40px; background-color: white;">
+
+    <h2 style="margin-bottom: 20px;">Stanje artikala</h2>
+
+    <table style="border-collapse: collapse; width: auto; text-align: center; border: 1px solid #ccc;">
+        <thead>
+            <tr style="background-color: white;">
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Identifikator</th>
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Artikal</th>
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Količina na stanju</th>
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Jedinica količine</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for artikal in artikli %}
+            <tr>
+                <td style="padding: 10px 15px; border: 1px solid #ccc; white-space: nowrap;">{{ artikal.id }}</td>
+                <td style="padding: 10px 15px; border: 1px solid #ccc; white-space: nowrap;">{{ artikal.naziv }}</td>
+                <td style="padding: 10px 15px; border: 1px solid #ccc; white-space: nowrap;">{{ artikal.kolicina_na_stanju }}</td>
+                <td style="padding: 10px 15px; border: 1px solid #ccc; white-space: nowrap;">{{ artikal.velicina_serviranja }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="padding: 10px 15px; border: 1px solid #ccc; text-align:center;">Nema artikala u bazi.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</main>
+{% endblock %}

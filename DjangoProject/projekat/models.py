@@ -101,3 +101,11 @@ class Recenzija(models.Model):
     ocena = models.FloatField()
     class Meta:
         db_table = 'recenzija'
+
+
+class Smena(models.Model):
+    konobar = models.ForeignKey(Zaposleni, on_delete=models.CASCADE)
+    datum = models.DateField()
+    broj_smene = models.IntegerField()
+    class Meta:
+        db_table = 'smena'

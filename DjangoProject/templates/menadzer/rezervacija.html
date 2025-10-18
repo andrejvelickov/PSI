@@ -1,0 +1,17 @@
+{% extends 'menadzer/template.html' %}
+{% block title %} Rezervacija
+{% endblock %}
+
+{% block content %}
+<main>
+        <a href="{% url 'dodaj_rezervaciju' %}">
+        <button type="button" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
+            Napravi novu rezervaciju
+        </button>
+    </a>
+
+    <h1> Aktuelne rezervacije:</h1>
+
+ <!-- da se implementira iz baze --->
+</main>
+{% endblock %}
