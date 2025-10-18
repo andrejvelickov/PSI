@@ -41,7 +41,7 @@ class Dostava(models.Model):
     """
     artikal = models.ForeignKey(Artikal, on_delete=models.CASCADE)
     kolicina = models.IntegerField()
-    jedinicna_cena = models.IntegerField()
+
     status = models.CharField(max_length=15)
     class Meta:
         db_table = 'dostava'

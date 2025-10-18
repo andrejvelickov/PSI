@@ -1,17 +1,45 @@
 {% extends 'menadzer/template.html' %}
-{% block title %} Dostava
-{% endblock %}
+{% block title %}Dostava{% endblock %}
 
 {% block content %}
-<main>
-        <a href="{% url 'dodaj_dostavu' %}">
+<main style="padding: 20px 20px 20px 40px; background-color: white;">
+
+    <a href="{% url 'dodaj_dostavu' %}">
         <button type="button" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
             Napravi novu dostavu
         </button>
     </a>
 
-    <h1> Aktuelne dostave:</h1>
+    <h2 style="margin: 25px 0 15px;">Aktuelne dostave:</h2>
 
- <!-- da se implementira iz baze --->
+    <table style="border-collapse: collapse; width: auto; text-align: center; border: 1px solid #ccc;">
+        <thead>
+            <tr style="background-color: #f0f0f0;">
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">ID</th>
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Artikal</th>
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Količina</th>
+
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in dostave %}
+            <tr>
+                <td style="padding: 10px 15px; border: 1px solid #ccc; white-space: nowrap;">{{ d.id }}</td>
+                <td style="padding: 10px 15px; border: 1px solid #ccc; white-space: nowrap;">{{ d.artikal.naziv }}</td>
+                <td style="padding: 10px 15px; border: 1px solid #ccc; white-space: nowrap;">{{ d.kolicina }}</td>
+
+                <td style="padding: 10px 15px; border: 1px solid #ccc; white-space: nowrap;">{{ d.status }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding: 10px 15px; border: 1px solid #ccc; text-align:center;">
+                    Trenutno nema aktivnih dostava.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
 </main>
 {% endblock %}

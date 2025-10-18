@@ -1,17 +1,45 @@
 {% extends 'menadzer/template.html' %}
-{% block title %} Rezervacija
-{% endblock %}
+{% block title %}Rezervacije{% endblock %}
 
 {% block content %}
-<main>
-        <a href="{% url 'dodaj_rezervaciju' %}">
+<main style="padding: 20px 20px 20px 40px; background-color: white;">
+
+    <a href="{% url 'dodaj_rezervaciju' %}">
         <button type="button" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
             Napravi novu rezervaciju
         </button>
     </a>
 
-    <h1> Aktuelne rezervacije:</h1>
+    <h2 style="margin: 25px 0 15px;">Aktuelne rezervacije:</h2>
 
- <!-- da se implementira iz baze --->
+    <table style="border-collapse: collapse; width: auto; text-align: center; border: 1px solid #ccc;">
+        <thead>
+            <tr style="background-color: #f0f0f0;">
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">ID</th>
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Sto</th>
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Datum i vreme</th>
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Ime</th>
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in rezervacije %}
+            <tr>
+                <td style="padding: 10px 15px; border: 1px solid #ccc;">{{ r.id }}</td>
+                <td style="padding: 10px 15px; border: 1px solid #ccc;">{{ r.sto.id }}</td>
+                <td style="padding: 10px 15px; border: 1px solid #ccc;">{{ r.datum_vreme }}</td>
+                <td style="padding: 10px 15px; border: 1px solid #ccc;">{{ r.ime }}</td>
+                <td style="padding: 10px 15px; border: 1px solid #ccc;">{{ r.status }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding: 10px 15px; border: 1px solid #ccc; text-align:center;">
+                    Trenutno nema aktivnih rezervacija.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
 </main>
 {% endblock %}
