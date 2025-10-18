@@ -1,3 +1,6 @@
+#Aleksa Sekulic 0021/2022
+
+
 import secrets
 import string
 
@@ -10,6 +13,23 @@ from projekat.views.utils import redirect_by_role
 
 
 def prijava(request):
+    """
+    **Opis**
+
+    Obrađuje prijavu korisnika na sistem.
+
+    **Context**
+
+    ``error``
+        String poruka o grešci pri prijavi.
+
+    **Template**
+
+    :template:`prijava/prijava.html`
+
+    :param request: HTML request
+    :return: response: HTML response
+    """
     if request.user.is_authenticated:
         return redirect_by_role(request.user)
     error = ''
@@ -24,11 +44,38 @@ def prijava(request):
     return render(request, 'prijava/prijava.html', context={'error': error})
 
 def odjava(request):
+    """
+    **Opis**
+
+    Obrađuje odjavu korisnika sa sistema.
+
+    :param request: HTML request
+    :return: response: HTML response
+    """
     if request.user.is_authenticated:
         logout(request)
     return redirect('prijava')
 
 def restauracija(request):
+    """
+    **Opis**
+
+    Ažurira lozinku korisnika novonapravljenom lozinkom i šalje mu je na email.
+
+    **Context**
+
+    ``msg``
+        String poruka o grešci ili uspehu pri restauraciji.
+    ``success``
+        Bool indikator o tome da li je restauracija uspela ili ne.
+
+    **Template**
+
+    :template:`prijava/restauracija.html`
+
+    :param request: HTML request
+    :return: response: HTML response
+    """
     if request.user.is_authenticated:
         return redirect_by_role(request.user)
     msg = ''
@@ -44,6 +91,14 @@ def restauracija(request):
     return render(request, 'prijava/restauracija.html', context={'msg': msg, 'success': True})
 
 def reset_password(user):
+    """
+    **Opis**
+
+    Generiše novu jaku lozinku i šalje je na email korisniku.
+
+    :param user: User
+    :return: None
+    """
     alphabet = string.ascii_letters + string.digits
     new_password = ''.join(secrets.choice(alphabet) for _ in range(10))
 

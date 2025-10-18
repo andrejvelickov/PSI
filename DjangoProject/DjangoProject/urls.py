@@ -19,6 +19,7 @@ from django.urls import path, include
 from django.views.generic import RedirectView
 
 urlpatterns = [
+    path('admin/doc/', include('django.contrib.admindocs.urls')),
     path('admin/', admin.site.urls),
     path('projekat/', include('projekat.urls')),
     path('', RedirectView.as_view(url='/projekat/', permanent=False)),

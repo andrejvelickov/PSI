@@ -1,11 +1,17 @@
+# Aleksa Sekulic 0021/2022
+
+
 from django.contrib.auth.models import User
 from django.db import models
 
 # Create your models here.
 class Zaposleni(models.Model):
     """
-    vrednosti za tip: 'K' - konobar, 'M' - menadzer, 'A' - admin
-    iz user-a se pristupa zaposlenom preko polja zap
+    **Opis**
+
+    Predstavlja jednog zaposlenog povezanog sa jednom insancom User-a.
+    Iz user-a se pristupa zaposlenom preko polja zap.
+    Vrednosti za tip: 'K' - konobar, 'M' - menadzer, 'A' - admin
     """
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='zap')
     tip = models.CharField(max_length=1)
@@ -16,6 +22,11 @@ class Zaposleni(models.Model):
 
 
 class TipArtikla(models.Model):
+    """
+    **Opis**
+
+    Predstavlja tip artikla.
+    """
     naziv = models.CharField(max_length=45)
     def __str__(self):
         return self.naziv
@@ -24,6 +35,11 @@ class TipArtikla(models.Model):
 
 
 class Artikal(models.Model):
+    """
+    **Opis**
+
+    Predstavlja artikal. Svaki artikal ima svoj :model:`projekat.TipArtikla`.
+    """
     tip_artikla = models.ForeignKey(TipArtikla, on_delete=models.CASCADE)
     naziv = models.CharField(max_length=45)
     cena = models.IntegerField()
@@ -37,11 +53,13 @@ class Artikal(models.Model):
 
 class Dostava(models.Model):
     """
-    vrednosti za status: 'U TOKU', 'REALIZOVANA', 'OTKAZANA'
+    **Opis**
+
+    Predstavlja jednu dostavu. Svaka dostava ima jedan :model:`projekat.Artikal`.
+    Vrednosti za status: 'U TOKU', 'REALIZOVANA', 'OTKAZANA'
     """
     artikal = models.ForeignKey(Artikal, on_delete=models.CASCADE)
     kolicina = models.IntegerField()
-
     status = models.CharField(max_length=15)
     class Meta:
         db_table = 'dostava'
@@ -49,7 +67,9 @@ class Dostava(models.Model):
 
 class Polje(models.Model):
     """
-    predstavlja polja koja su deo lokala (polja koja nisu deo se ne cuvaju)
+    **Opis**
+
+    Predstavlja jedno polje koje je deo lokala. Polja koja nisu deo se ne čuvaju.
     """
     x = models.IntegerField()
     y = models.IntegerField()
@@ -58,6 +78,11 @@ class Polje(models.Model):
 
 
 class Sto(models.Model):
+    """
+    **Opis**
+
+    Predstavlja jedan sto. Svaki sto se nalazi na jednom :model:`projekat.Polje`.
+    """
     polje = models.ForeignKey(Polje, on_delete=models.CASCADE)
     class Meta:
         db_table = 'sto'
@@ -65,7 +90,10 @@ class Sto(models.Model):
 
 class Rezervacija(models.Model):
     """
-    vrednosti za status: 'U TOKU', 'REALIZOVANA', 'OTKAZANA'
+    **Opis**
+
+    Predstavlja jednu rezervaciju.
+    Vrednosti za status: 'U TOKU', 'REALIZOVANA', 'OTKAZANA'
     """
     sto = models.ForeignKey(Sto, on_delete=models.CASCADE)
     datum_vreme = models.DateTimeField()
@@ -77,7 +105,10 @@ class Rezervacija(models.Model):
 
 class Racun(models.Model):
     """
-    vrednosti za status: 'O' - otvoren, 'Z' - zatvoren
+    **Opis**
+
+    Predstavlja jedan račun. Svaki račun je povezan sa jednim :model:`projekat.Zaposleni` i jedan :model:`projekat.Sto`.
+    Vrednosti za status: 'O' - otvoren, 'Z' - zatvoren
     """
     konobar = models.ForeignKey(Zaposleni, on_delete=models.CASCADE)
     sto = models.ForeignKey(Sto, on_delete=models.CASCADE)
@@ -87,6 +118,11 @@ class Racun(models.Model):
 
 
 class Stavka(models.Model):
+    """
+    **Opis**
+
+    Predstavlja jednu stavku na :model:`projekat.Racun`. Svaka stavka sadrži količinu nekog :model:`projekat.Artikal`.
+    """
     racun = models.ForeignKey(Racun, on_delete=models.CASCADE)
     artikal = models.ForeignKey(Artikal, on_delete=models.CASCADE)
     kolicina = models.IntegerField()
@@ -96,6 +132,11 @@ class Stavka(models.Model):
 
 
 class Recenzija(models.Model):
+    """
+    **Opis**
+
+    Predstavlja jednu recenziju. Svaka recenzija se odnosi na jedan :model:`projekat.Racun` i jednog :model:`projekat.Zaposleni`.
+    """
     racun = models.ForeignKey(Racun, on_delete=models.CASCADE)
     konobar = models.ForeignKey(Zaposleni, on_delete=models.CASCADE)
     ocena = models.FloatField()
@@ -104,6 +145,11 @@ class Recenzija(models.Model):
 
 
 class Smena(models.Model):
+    """
+    **Opis**
+
+    Predstavlja jednu smenu. Svaka smena se odnosi na jednog :model:`projekat.Zaposleni`.
+    """
     konobar = models.ForeignKey(Zaposleni, on_delete=models.CASCADE)
     datum = models.DateField()
     broj_smene = models.IntegerField()

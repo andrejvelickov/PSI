@@ -1,3 +1,6 @@
+# Aleksa Sekulic 0021/2022
+
+
 """
 Django settings for DjangoProject project.
 
@@ -38,6 +41,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.admindocs',
+    'django_extensions'
 ]
 
 MIDDLEWARE = [
@@ -137,3 +142,6 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
+
+GRAPHVIZ_BIN = BASE_DIR / "Graphviz-14.0.1-win64" / "bin"
+os.environ["PATH"] += os.pathsep + str(GRAPHVIZ_BIN)

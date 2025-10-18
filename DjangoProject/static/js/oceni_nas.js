@@ -1,3 +1,6 @@
+// Aleksa Sekulic 0021/2022
+
+
 document.addEventListener('DOMContentLoaded', () => {
     const stars = document.querySelectorAll('.star');
     const ocenaInput = document.getElementById('ocena');
