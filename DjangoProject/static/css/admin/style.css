@@ -4,6 +4,9 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 header {
@@ -12,35 +15,55 @@ header {
     padding: 15px 20px;
     font-size: 1.5em;
     font-weight: bold;
-    position: relative;
+    flex-shrink: 0;
 }
 
 .container {
     display: flex;
+    flex: 1;
 }
 
 nav {
-    width: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
     background-color: #f0f0f0;
     padding-top: 20px;
-    height: 100vh;
+    width: 200px;
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
 }
 
-nav a {
-    display: block;
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.nav-links a {
     padding: 10px 20px;
     color: black;
     text-decoration: none;
     border-bottom: 1px solid #d3d3d3;
 }
 
-nav a:last-child {
+.nav-links a:last-child {
     border-bottom: none;
 }
 
-nav a:hover {
+.nav-links a:hover {
     background-color: #ddd;
+}
+
+.nav-logo {
+    text-align: center;
+}
+
+.nav-logo img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
 }
 
 main {

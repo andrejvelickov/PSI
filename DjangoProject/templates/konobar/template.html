@@ -19,10 +19,16 @@
 
 <div class="container">
     <nav>
-        <a href="{% url 'konobar' %}">Profil</a>
-        <a href="{% url 'smene' %}">Pregled smena</a>
-        <a href="{% url 'stolovi' %}">Pregled stolova</a>
-        <a href="{% url 'odjava' %}">Odjavi se</a>
+        <div class="nav-links">
+            <a href="{% url 'konobar' %}">Profil</a>
+            <a href="{% url 'smene' %}">Pregled smena</a>
+            <a href="{% url 'stolovi' %}">Pregled stolova</a>
+            <a href="{% url 'odjava' %}">Odjavi se</a>
+        </div>
+
+        <div class="nav-logo">
+            <img src="{% static 'images/logo_official.png' %}" alt="Logo">
+        </div>
     </nav>
 
     <main>

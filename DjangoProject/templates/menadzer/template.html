@@ -19,14 +19,20 @@
 
 <div class="container">
     <nav>
-        <a href="{% url 'menadzer' %}">Profil</a>
-        <a href="{% url 'dostave' %}">Pregled dostava</a>
-        <a href="{% url 'rezervacije' %}">Pregled rezervacija</a>
-        <a href="{% url 'raspored_po_smenama' %}">Pregled rasporeda po smenama</a>
-        <a href="{% url 'stanje_artikala' %}">Pregled stanja artikala</a>
-        <a href="{% url 'statistika' %}">Pregled statistike</a>
-        <a href="{% url 'qr_kod' %}">Generisanje QR koda</a>
-        <a href="{% url 'odjava' %}">Odjavi se</a>
+        <div class="nav-links">
+            <a href="{% url 'menadzer' %}">Profil</a>
+            <a href="{% url 'dostave' %}">Pregled dostava</a>
+            <a href="{% url 'rezervacije' %}">Pregled rezervacija</a>
+            <a href="{% url 'raspored_po_smenama' %}">Pregled rasporeda po smenama</a>
+            <a href="{% url 'stanje_artikala' %}">Pregled stanja artikala</a>
+            <a href="{% url 'statistika' %}">Pregled statistike</a>
+            <a href="{% url 'qr_kod' %}">Generisanje QR koda</a>
+            <a href="{% url 'odjava' %}">Odjavi se</a>
+        </div>
+
+        <div class="nav-logo">
+            <img src="{% static 'images/logo_official.png' %}" alt="Logo">
+        </div>
     </nav>
 
     <main>

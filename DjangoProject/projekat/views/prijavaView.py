@@ -27,7 +27,7 @@ def prijava(request):
 
     :template:`prijava/prijava.html`
 
-    :param request: HTML request
+    :param: request: HTML request
     :return: response: HTML response
     """
     if request.user.is_authenticated:
@@ -49,7 +49,7 @@ def odjava(request):
 
     Obrađuje odjavu korisnika sa sistema.
 
-    :param request: HTML request
+    :param: request: HTML request
     :return: response: HTML response
     """
     if request.user.is_authenticated:
@@ -73,7 +73,7 @@ def restauracija(request):
 
     :template:`prijava/restauracija.html`
 
-    :param request: HTML request
+    :param: request: HTML request
     :return: response: HTML response
     """
     if request.user.is_authenticated:
@@ -96,7 +96,7 @@ def reset_password(user):
 
     Generiše novu jaku lozinku i šalje je na email korisniku.
 
-    :param user: User
+    :param: user: User
     :return: None
     """
     alphabet = string.ascii_letters + string.digits

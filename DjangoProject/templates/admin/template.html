@@ -19,12 +19,18 @@
 
 <div class="container">
     <nav>
-        <a href="{% url 'admin' %}">Profil</a>
-        <a href="{% url 'zaposleni' %}">Pregled zaposlenih</a>
-        <a href="{% url 'artikli' %}">Pregled artikala</a>
-        <a href="{% url 'tipovi_artikala' %}">Pregled tipova artikala</a>
-        <a href="{% url 'raspored_stolova' %}">Pregled rasporeda stolova</a>
-        <a href="{% url 'odjava' %}">Odjavi se</a>
+        <div class="nav-links">
+            <a href="{% url 'admin' %}">Profil</a>
+            <a href="{% url 'zaposleni' %}">Pregled zaposlenih</a>
+            <a href="{% url 'artikli' %}">Pregled artikala</a>
+            <a href="{% url 'tipovi_artikala' %}">Pregled tipova artikala</a>
+            <a href="{% url 'raspored_stolova' %}">Pregled rasporeda stolova</a>
+            <a href="{% url 'odjava' %}">Odjavi se</a>
+        </div>
+
+        <div class="nav-logo">
+            <img src="{% static 'images/logo_official.png' %}" alt="Logo">
+        </div>
     </nav>
 
     <main>

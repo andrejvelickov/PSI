@@ -43,7 +43,7 @@ def karta_pica(request):
 
     :template:`gost/karta_pica.html`
 
-    :param request: HTML request
+    :param: request: HTML request
     :return: response: HTML response
     """
     artikli = Artikal.objects.all()
@@ -68,7 +68,7 @@ def racun_gost(request, id):
 
     :template:`gost/racun.html`
 
-    :param request: HTML request, id: identifikator :model:`projekat.Sto`
+    :param: request: HTML request, id: identifikator :model:`projekat.Sto`
     :return: response: HTML response
     """
     konobar = None
@@ -95,7 +95,7 @@ def oceni_nas(request):
 
     :template:`gost/oceni_nas.html`
 
-    :param request: HTML request
+    :param: request: HTML request
     :return: response: HTML response
     """
     if request.method == 'POST':
@@ -123,7 +123,7 @@ def ulaz(request, id):
 
     Služi kao ulazna tačka posle skeniranja qr koda.
 
-    :param request: HTML request, id: identifikator :model:`projekat.Sto`
+    :param: request: HTML request, id: identifikator :model:`projekat.Sto`
     :return: response: HTML response
     """
     request.session['id'] = id
