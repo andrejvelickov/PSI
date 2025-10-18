@@ -1,9 +1,12 @@
+import json
+
 from django.contrib.auth.models import User
 from django.db.models import Avg
+from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 
 from projekat.forms import ZaposleniForm, ArtikalForm
-from projekat.models import Zaposleni, Recenzija, Artikal
+from projekat.models import Zaposleni, Recenzija, Artikal, TipArtikla, Polje, Sto
 from projekat.views.utils import redirect_by_role
 
 def admin(request):
@@ -82,6 +85,13 @@ def artikli(request):
     if request.user.zap.tip != 'A':
         return redirect_by_role(request.user)
 
+    if request.method == "POST":
+        id = request.POST.get('id')
+        if id:
+            artikal = get_object_or_404(Artikal, id=id)
+            artikal.delete()
+            return redirect('artikli')
+
     artikli = Artikal.objects.all()
     artikli_lista = []
     for a in artikli:
@@ -129,7 +139,6 @@ def promeni_cenu(request):
         except Artikal.DoesNotExist:
             return render(request, 'admin/artikli.html', {'error': 'Artikal nije pronađen.'})
 
-        # Validacija cene
         if not nova_cena or nova_cena.strip() == "":
             return render(request, 'admin/promeni_cenu.html', {
                 'artikal': artikal,
@@ -150,16 +159,119 @@ def promeni_cenu(request):
 
     else:
         id = request.GET.get('id')
-        artikal = Artikal.objects.filter(id=id).first()
+        artikal = Artikal.objects.filter(id=id)
         return render(request, 'admin/promeni_cenu.html', {'artikal': artikal})
 
 
 def tipovi_artikala(request):
-    return render(request)
+    if not request.user.is_authenticated:
+        return redirect('prijava')
+
+    if request.user.zap.tip != 'A':
+        return redirect_by_role(request.user)
+
+    if request.method == "POST":
+        id = request.POST.get('id')
+        if id:
+            tip_artikla = get_object_or_404(TipArtikla, id=id)
+            tip_artikla.delete()
+            return redirect('tipovi_artikala')
+
+    tipovi = TipArtikla.objects.all()
+    tipovi_lista = []
+    for a in tipovi:
+        tipovi_lista.append({
+            'id': a.id,
+            'naziv': a.naziv,
+        })
+
+    return render(request, 'admin/tipovi_artikala.html', {"artikli": tipovi_lista})
 
 def dodaj_tip_artikla(request):
-    return render(request)
+    if not request.user.is_authenticated:
+        return redirect('prijava')
+
+    if request.user.zap.tip != 'A':
+        return redirect_by_role(request.user)
+
+    if request.method == 'POST':
+        naziv=request.POST.get('naziv')
+
+        if not naziv or naziv.strip() == "":
+            return render(request, 'admin/dodaj_tip_artikla.html', {'error':'Molimo unesite naziv tipa artikla'})
+
+        TipArtikla.objects.create(naziv=naziv.strip())
+
+        return redirect('tipovi_artikala')
+
+    return render(request, 'admin/dodaj_tip_artikla.html')
+
 
 def raspored_stolova(request):
-    return render(request)
+    if not request.user.is_authenticated:
+        return redirect('prijava')
 
+    if request.user.zap.tip != 'A':
+        return redirect_by_role(request.user)
+
+    if request.method == "POST":
+        data = json.loads(request.body)
+        cells = data.get("cells", [])
+
+        Sto.objects.all().delete()
+        Polje.objects.all().delete()
+        new_coords = {(int(c["x"]), int(c["y"])) for c in cells if c.get("sto") or c.get("blocked")}
+
+        for polje in Polje.objects.all():
+            if (polje.x, polje.y) not in new_coords:
+                polje.delete()
+
+        for cell in cells:
+            x = int(int(cell["x"]) // 65)
+            y = int(int(cell["y"]) // 65)
+            has_table = cell.get("sto", False)
+            blocked = cell.get("blocked", False)
+            broj_stola = cell.get("broj_stola", None)
+
+            polje, _ = Polje.objects.get_or_create(x=x, y=y)
+
+            if has_table:
+                Sto.objects.update_or_create(polje=polje)
+            else:
+                Sto.objects.filter(polje=polje).delete()
+
+            if not has_table and not blocked:
+                polje.delete()
+
+        return JsonResponse({"status": "ok"})
+
+    width, height = 10, 7
+    cell_size = 65
+
+    polja = {(p.x, p.y): p for p in Polje.objects.all()}
+    stolovi = {s.polje_id: s for s in Sto.objects.select_related('polje').all()}
+
+    polja_data = []
+    for y in range(height):
+        for x in range(width):
+            polje = polja.get((x, y))
+            if polje:
+                sto = next((s for s in stolovi.values() if s.polje_id == polje.id), None)
+                blokirano = not bool(sto)
+                polja_data.append({
+                    "x": x * cell_size,
+                    "y": y * cell_size,
+                    "blokirano": blokirano,
+                    "sto_id": sto.id if sto else None,
+                    "broj_stola": sto.broj_stola if sto and hasattr(sto, "broj_stola") else None
+                })
+            else:
+                polja_data.append({
+                    "x": x * cell_size,
+                    "y": y * cell_size,
+                    "blokirano": False,
+                    "sto_id": None,
+                    "broj_stola": None
+                })
+
+    return render(request, "admin/raspored_stolova.html", {"polja": polja_data})

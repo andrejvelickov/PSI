@@ -5,14 +5,12 @@ h1 {
     font-weight: bold;
 }
 
-/* Tabela sa podacima */
 table.border {
     border-collapse: collapse;
     table-layout: fixed;
     width: 35%;
     max-width: 500px;
     margin: 20px 0 0 40px;
-    box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
 }
 
 table.border td {
@@ -22,20 +20,17 @@ table.border td {
     word-wrap: break-word;
 }
 
-/* Forma ispod tabele */
 .forma-promena {
     margin-left: 40px;
     margin-top: 15px;
 }
 
-/* Labela za novu cenu */
 .forma-promena label {
     font-size: 1.05em;
-    font-weight: normal;   /* više nije boldirano */
+    font-weight: normal;
     color: #000;
 }
 
-/* Input polje */
 .forma-promena input[type="number"] {
     display: block;
     margin-top: 5px;
@@ -55,18 +50,17 @@ table.border td {
     box-shadow: 0 0 3px rgba(0, 0, 163, 0.3);
 }
 
-/* Dugme "Sačuvaj promenu" */
 .forma-promena .add-button {
     display: inline-block;
-    padding: 8px 18px;          /* uže dugme */
-    font-size: 0.95em;          /* manji tekst */
+    padding: 8px 18px;
+    font-size: 0.95em;
     font-weight: bold;
     background-color: #0000a3;
     color: white;
     border: 1px solid #000;
     border-radius: 4px;
     cursor: pointer;
-    margin-top: 5px;            /* bliže input polju */
+    margin-top: 5px;
     transition: background 0.2s, transform 0.2s;
 }
 
@@ -75,7 +69,6 @@ table.border td {
     transform: scale(1.05);
 }
 
-/* Poruka o grešci */
 .forma-promena span {
     color: red;
     font-size: 0.95em;

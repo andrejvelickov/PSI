@@ -1,9 +1,12 @@
+h1{
+    margin: 20px 0 0 40px;
+}
 table.border {
     border-collapse: collapse;
     table-layout: fixed;
     width: 35%;
     max-width: 500px;
-     margin: 20px 0 0 40px;
+    margin: 20px 0 0 40px;
 }
 
 table.border td {
@@ -13,12 +16,13 @@ table.border td {
     word-wrap: break-word;
 }
 
-img{
+#profile{
     height: 150px;
     width: 150px;
     border-style: solid;
     border-color: lightgrey;
     border-width: 1px;
+    margin: 20px 0 0 40px;
 }
 
 .forma-promena {
