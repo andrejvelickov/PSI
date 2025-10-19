@@ -1,46 +1,44 @@
 <!-- Lazar Stanivukovic 0590/2022 -->
 {% extends 'menadzer/template.html' %}
 {% block title %}Dostava{% endblock %}
+{% load static %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/menadzer/dostava.css' %}">
+{% endblock %}
 
 {% block content %}
-<main style="padding: 20px 20px 20px 40px; background-color: white;">
+<main>
+    <h2>Aktuelne dostave:</h2>
 
-
-
-    <h2 style="margin: 25px 0 15px;">Aktuelne dostave:</h2>
-
-    <table style="border-collapse: collapse; width: auto; text-align: center; border: 1px solid #ccc;">
+    <table>
         <thead>
-            <tr style="background-color: #a30000;">
-                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap; color: white">ID</th>
-                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap; color: white">Artikal</th>
-                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap; color: white">Količina</th>
-
-                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap ; color: white">Status</th>
+            <tr>
+                <th>ID</th>
+                <th>Artikal</th>
+                <th>Količina</th>
+                <th>Status</th>
             </tr>
         </thead>
         <tbody>
             {% for d in dostave %}
             <tr>
-                <td style="padding: 10px 15px; border: 1px solid #ccc; white-space: nowrap;">{{ d.id }}</td>
-                <td style="padding: 10px 15px; border: 1px solid #ccc; white-space: nowrap;">{{ d.artikal.naziv }}</td>
-                <td style="padding: 10px 15px; border: 1px solid #ccc; white-space: nowrap;">{{ d.kolicina }}</td>
-
-                <td style="padding: 10px 15px; border: 1px solid #ccc; white-space: nowrap;">{{ d.status }}</td>
+                <td>{{ d.id }}</td>
+                <td>{{ d.artikal.naziv }}</td>
+                <td>{{ d.kolicina }}</td>
+                <td>{{ d.status }}</td>
             </tr>
             {% empty %}
             <tr>
-                <td colspan="5" style="padding: 10px 15px; border: 1px solid #ccc; text-align:center;">
+                <td colspan="4" style="text-align:center;">
                     Trenutno nema aktivnih dostava.
                 </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
-<a href="{% url 'dodaj_dostavu' %}">
-        <button type="button" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
-            Napravi novu dostavu
-        </button>
+
+    <a href="{% url 'dodaj_dostavu' %}">
+        <button type="button" class="napravi-dostavu">Napravi novu dostavu</button>
     </a>
 </main>
 {% endblock %}

@@ -1,13 +1,19 @@
 <!-- Lazar Stanivukovic 0590/2022 -->
 {% extends 'menadzer/template.html' %}
 {% block title %}Rezultati statistike{% endblock %}
+
+{% load static %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/menadzer/statistika_rezultat.css' %}">
+{% endblock %}
+
 {% block content %}
 <h2>Statistika{% if tip %} za tip "{{ tip.naziv }}"{% endif %} (poslednjih {{ interval }} dana)</h2>
 
-<table border="1" cellpadding="8" cellspacing="0" style="margin-top: 20px;">
-    <tr style="background-color: #a30000">
-        <th style="color: white">Artikal</th>
-        <th style="color: white">Ukupan prihod (RSD)</th>
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>Artikal</th>
+        <th>Ukupan prihod (RSD)</th>
     </tr>
     {% for artikal, prihod in statistika.items %}
     <tr>
@@ -15,13 +21,13 @@
         <td>{{ prihod }}</td>
     </tr>
     {% empty %}
-    <tr><td colspan="2">Nema podataka za izabrani period.</td></tr>
+    <tr>
+        <td colspan="2">Nema podataka za izabrani period.</td>
+    </tr>
     {% endfor %}
 </table>
 
 <a href="{% url 'statistika' %}">
-        <button type="button" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
-            Nazad
-        </button>
-    </a>
+    <button type="button" class="nazad">Nazad</button>
+</a>
 {% endblock %}

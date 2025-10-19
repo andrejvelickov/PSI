@@ -1,0 +1,51 @@
+/* Lazar Stanivukovic 0590/2022 */
+main {
+    padding: 20px 20px 20px 40px;
+    background-color: white;
+}
+
+/* Naslov */
+main h2 {
+    margin-bottom: 20px;
+}
+
+/* Forma */
+form#rezervacijaForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 350px;
+}
+
+/* Labeli */
+form#rezervacijaForm label {
+    font-weight: bold;
+}
+
+/* Input i select polja */
+form#rezervacijaForm input,
+form#rezervacijaForm select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Error poruka */
+#error_message {
+    color: red;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Dugme submit */
+form#rezervacijaForm button {
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: bold;
+    background-color: #a30000;
+    color: white;
+    border: 1px solid #000;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}

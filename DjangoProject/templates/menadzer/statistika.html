@@ -2,37 +2,34 @@
 {% extends 'menadzer/template.html' %}
 
 {% block title %}Statistika{% endblock %}
-
+{% load static %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/menadzer/statistika.css' %}">
+{% endblock %}
 {% block content %}
 <h2>Statistika</h2>
-
 <form id="statistikaForm" method="POST" action="{% url 'napravi_statistiku' %}">
     {% csrf_token %}
-
-    <div style="margin-top: 20px;">
+    <div class="form-group">
         <label for="tip_artikla"><strong>Artikli i tipovi:</strong></label>
-        <select id="tip_artikla" name="tip_artikla" required
-                style="margin-left: 10px; padding: 5px;">
+        <select id="tip_artikla" name="tip_artikla" required>
             <option value="">-- Izaberi artikal ili tip artikla --</option>
-
             <optgroup label="Artikli">
                 {% for artikal in artikli %}
-                    <option value="artikal_{{ artikal.id }}"> {{ artikal.naziv }}</option>
+                <option value="artikal_{{ artikal.id }}">{{ artikal.naziv }}</option>
                 {% endfor %}
             </optgroup>
-
             <optgroup label="Tipovi artikala">
                 {% for tip in tipovi %}
-                    <option value="tip_{{ tip.id }}"> {{ tip.naziv }}</option>
+                <option value="tip_{{ tip.id }}">{{ tip.naziv }}</option>
                 {% endfor %}
             </optgroup>
         </select>
     </div>
 
-    <div style="margin-top: 20px;">
+    <div class="form-group">
         <label for="vremenski_interval"><strong>Vremenski interval:</strong></label>
-        <select id="vremenski_interval" name="vremenski_interval" required
-                style="margin-left: 10px; padding: 5px;">
+        <select id="vremenski_interval" name="vremenski_interval" required>
             <option value="">-- Izaberi vremenski interval --</option>
             <option value="7">Poslednjih 7 dana</option>
             <option value="30">Poslednjih mesec dana</option>
@@ -40,11 +37,6 @@
         </select>
     </div>
 
-    <button type="submit"
-            style="padding: 10px 24px; font-size: 1em; font-weight: bold;
-                   background-color: #a30000; color: white; border: 1px solid #000;
-                   border-radius: 4px; cursor: pointer; margin-top: 20px;">
-        Generiši
-    </button>
+    <button type="submit" class="btn-submit">Generiši</button>
 </form>
 {% endblock %}

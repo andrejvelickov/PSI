@@ -1,0 +1,32 @@
+/* Lazar Stanivukovic 0590/2022 */
+main {
+    padding: 20px 20px 20px 40px;
+    background-color: white;
+}
+
+/* Naslov */
+main h2 {
+    margin-bottom: 20px;
+}
+
+/* Tabela */
+table {
+    border-collapse: collapse;
+    width: auto;
+    text-align: center;
+    border: 1px solid #ccc;
+}
+
+table th,
+table td {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    white-space: nowrap;
+}
+
+/* Zaglavlje tabele */
+table thead tr {
+    background-color: #a30000;
+    color: white;
+    font-weight: bold;
+}

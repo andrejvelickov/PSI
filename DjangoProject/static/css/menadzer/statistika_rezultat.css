@@ -1,0 +1,44 @@
+/* Lazar Stanivukovic 0590/2022 */
+table {
+    border-collapse: collapse;
+    width: auto;
+    margin-top: 20px;
+
+}
+
+table th,
+table td {
+    padding: 8px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+
+table th,
+table td {
+    padding: 8px;
+    border: 2px solid black; /* jače crne ivice */
+    text-align: center;
+}
+
+/* Zaglavlje tabele */
+table th {
+    background-color: #a30000;
+    color: white;
+    font-weight: bold;
+}
+
+/* Dugme "Nazad" */
+button.nazad {
+    padding: 6px 12px;      /* kompaktno dugme */
+    font-size: 1em;
+    font-weight: bold;
+    background-color: #a30000;
+    color: white;
+    border: 1px solid #000;
+    border-radius: 4px;
+    cursor: pointer;
+
+    display: inline-block;
+    width: auto;
+    margin-top: 20px;
+}

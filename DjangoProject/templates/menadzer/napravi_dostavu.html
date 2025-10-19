@@ -1,23 +1,25 @@
 <!-- Lazar Stanivukovic 0590/2022 -->
 {% extends 'menadzer/template.html' %}
 {% block title %}Nova Dostava{% endblock %}
+{% load static %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/menadzer/napravi_dostavu.css' %}">
+{% endblock %}
 
 {% block content %}
-<main style="padding: 20px 20px 20px 40px; background-color: white;">
-
-    <h2 style="margin-bottom: 20px;">Napravi novu dostavu</h2>
+<main>
+    <h2>Napravi novu dostavu</h2>
 
     {% if error %}
-    <p style="color: red; font-weight: bold;">{{ error }}</p>
+    <p class="error-message">{{ error }}</p>
     {% endif %}
 
-    <form method="POST" style="display: flex; flex-direction: column; gap: 15px; width: 350px;">
+    <form method="POST" class="nova-dostava-form">
         {% csrf_token %}
 
         <!-- Artikal selection -->
-        <label for="artikal" style="font-weight: bold;">Artikal:</label>
-        <select name="artikal" id="artikal" required
-                style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+        <label for="artikal">Artikal:</label>
+        <select name="artikal" id="artikal" required>
             <option value="" disabled selected>-- Izaberite artikal --</option>
             {% for artikal in artikli %}
                 <option value="{{ artikal.id }}">{{ artikal.naziv }}</option>
@@ -25,23 +27,11 @@
         </select>
 
         <!-- Količina -->
-        <label for="kolicina" style="font-weight: bold;">Količina:</label>
-        <input type="number" name="kolicina" id="kolicina" min="1" required
-               style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
-
-
-
+        <label for="kolicina">Količina:</label>
+        <input type="number" name="kolicina" id="kolicina" min="1" required>
 
         <!-- Submit button -->
-        <button type="submit"
-                style="padding: 10px 20px; font-size: 1em; font-weight: bold;
-                       background-color: #a30000; color: white; border: 1px solid #000;
-                       border-radius: 4px; cursor: pointer; margin-top: 10px;">
-            Sačuvaj dostavu
-        </button>
+        <button type="submit">Sačuvaj dostavu</button>
     </form>
-
-
-
 </main>
 {% endblock %}

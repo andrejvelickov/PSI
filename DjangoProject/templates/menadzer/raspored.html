@@ -1,29 +1,29 @@
 <!-- Lazar Stanivukovic 0590/2022 -->
 {% extends 'menadzer/template.html' %}
 {% block title %}Raspored{% endblock %}
+{% load static %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/menadzer/raspored.css' %}">
+{% endblock %}
 
 {% block content %}
-<main style="padding: 20px 20px 20px 40px; background-color: white;">
-    <h2 style="margin-bottom: 15px;">Raspored za trenutnu nedelju</h2>
+<main>
+    <h2>Raspored za trenutnu nedelju</h2>
 
-    <table style="border-collapse: collapse;">
+    <table>
         <!-- Table header: empty first cell + dates -->
-        <tr style="background-color: #a30000">
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center; color: white"></td>
+        <tr>
+            <td></td>
             {% for day in week_dates %}
-                <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;color: white">
-                    {{ day|date:"d.m.Y." }}
-                </td>
+                <td>{{ day|date:"d.m.Y." }}</td>
             {% endfor %}
         </tr>
 
         <!-- First shift 08:00 - 16:00 -->
         <tr>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center; background-color: #a30000; color: white;">
-                08:00h<br>-<br>16:00h
-            </td>
+            <td>08:00h<br>-<br>16:00h</td>
             {% for workers in firstShift %}
-                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+                <td>
                     {% for worker in workers %}
                         {{ worker }}<br>
                     {% endfor %}
@@ -33,11 +33,9 @@
 
         <!-- Second shift 16:00 - 00:00 -->
         <tr>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center; background-color: #a30000; color: white;">
-                16:00h<br>-<br>00:00h
-            </td>
+            <td>16:00h<br>-<br>00:00h</td>
             {% for workers in secondShift %}
-                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+                <td>
                     {% for worker in workers %}
                         {{ worker }}<br>
                     {% endfor %}
@@ -47,12 +45,7 @@
     </table>
 
     <a href="{% url 'dodaj_raspored_po_smenama' %}">
-        <button type="button"
-                style="padding: 10px 24px; font-size: 1em; font-weight: bold;
-                       background-color: #a30000; color: white; border: 1px solid #000;
-                       border-radius: 4px; cursor: pointer; margin-top: 20px;">
-            Napravi novi raspored
-        </button>
+        <button type="button" class="novi-raspored">Napravi novi raspored</button>
     </a>
 </main>
 {% endblock %}

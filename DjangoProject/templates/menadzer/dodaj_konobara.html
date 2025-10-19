@@ -1,25 +1,27 @@
 <!-- Lazar Stanivukovic 0590/2022 -->
 {% extends 'menadzer/template.html' %}
-
+{% load static %}
 {% block title %}Dodaj konobara{% endblock %}
-
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/menadzer/dodajKonobara.css' %}">
+{% endblock %}
 {% block content %}
 <main>
     <form method="POST">
         {% csrf_token %}
-        <table style="border-collapse: collapse; margin-top: 20px; width: auto;">
+        <table >
             <!-- First row: Date -->
-            <tr style="font-weight: bold;">
-                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">Datum</td>
-                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+            <tr >
+                <td >Datum</td>
+                <td >
                     {{ date|date:"d.m.Y." }}
                 </td>
             </tr>
 
             <!-- Second row: Shift -->
-            <tr style="font-weight: bold;">
-                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">Smena</td>
-                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+            <tr >
+                <td >Smena</td>
+                <td >
                     {% if shift == "1" %}
                         08:00h - 16:00h
                     {% elif shift == "2" %}
@@ -30,8 +32,8 @@
 
             <!-- Third row: Assigned workers -->
             <tr>
-                <td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">Upošljeni konobari</td>
-                <td style="padding: 8px; border: 1px solid #ccc;">
+                <td >Upošljeni konobari</td>
+                <td >
                     {% for worker in assigned_konobari %}
                         {{ worker }}<br>
                     {% empty %}
@@ -42,9 +44,9 @@
         </table>
 
         <!-- Dropdown to add new worker -->
-        <p style="margin-top: 15px;">
+        <p >
             <label for="worker"><strong>Dodaj konobara:</strong></label>
-            <select name="worker" id="worker" required style="padding: 6px; font-size: 1em; margin-left: 10px;">
+            <select name="worker" id="worker" required >
                 <option value="" disabled selected>Odaberite konobara</option>
                 {% for worker in available_konobari %}
                     <option value="{{ worker.id }}">{{ worker }}</option>
@@ -54,7 +56,7 @@
             </select>
         </p>
 
-        <button type="submit" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
+        <button type="submit" >
             Sačuvaj
         </button>
     </form>

@@ -13,6 +13,18 @@ from projekat.views.utils import redirect_by_role
 
 
 def menadzer(request):
+    """
+    **Opis**
+
+    Prikazuje profil :model:`projekat.Zaposleni` ako je ulogovan i ima tip 'M'.
+
+    **Template**
+
+    :template:`menadzer/profil.html`
+
+    :param: request: HTML request
+    :return: response: HTML response ili redirect ako nije menadžer
+    """
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
@@ -20,6 +32,23 @@ def menadzer(request):
     return render(request, 'menadzer/profil.html')
 
 def dostave(request):
+    """
+    **Opis**
+
+    Prikazuje sve :model:`projekat.Dostava` sa statusom "U TOKU".
+
+    **Context**
+
+    ``dostave``
+        Lista :model:`projekat.Dostava` sa statusom "U TOKU".
+
+    **Template**
+
+    :template:`menadzer/dostava.html`
+
+    :param: request: HTML request
+    :return: response: HTML response ili redirect ako nije menadžer
+    """
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
@@ -32,6 +61,25 @@ def dostave(request):
     })
 
 def dodaj_dostavu(request):
+    """
+    **Opis**
+
+    Omogućava :model:`projekat.Zaposleni` da kreira novu :model:`projekat.Dostava`.
+
+    **Context**
+
+    ``artikli``
+        Lista svih :model:`projekat.Artikal`.
+    ``error``
+        Poruka o grešci ako izabrani artikal ne postoji.
+
+    **Template**
+
+    :template:`menadzer/napravi_dostavu.html`
+
+    :param: request: HTML request
+    :return: response: HTML response ili redirect na stranicu dostava nakon kreiranja
+    """
     # da se implementira dugme napravi novu dostavu
     if not request.user.is_authenticated:
         return redirect('prijava')
@@ -68,6 +116,23 @@ def dodaj_dostavu(request):
     return render(request, 'menadzer/napravi_dostavu.html', {'artikli': artikli})
 
 def rezervacije(request):
+    """
+    **Opis**
+
+    Prikazuje sve :model:`projekat.Rezervacija` sa statusom "U TOKU". Takođe obrađuje AJAX POST za ažuriranje statusa.
+
+    **Context**
+
+    ``rezervacije``
+        Lista :model:`projekat.Rezervacija` sa statusom "U TOKU".
+
+    **Template**
+
+    :template:`menadzer/rezervacija.html`
+
+    :param: request: HTML request
+    :return: response: HTML response ili JsonResponse za AJAX
+    """
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
@@ -95,6 +160,25 @@ def rezervacije(request):
     })
 
 def dodaj_rezervaciju(request):
+    """
+    **Opis**
+
+    Omogućava :model:`projekat.Zaposleni` da kreira novu :model:`projekat.Rezervacija` i proverava preklapanja ±3h za isti :model:`projekat.Sto`.
+
+    **Context**
+
+    ``stolovi``
+        Lista svih :model:`projekat.Sto`.
+    ``error``
+        Poruka o grešci ako sto ne postoji ili je već rezervisan.
+
+    **Template**
+
+    :template:`menadzer/napravi_rezervaciju.html`
+
+    :param: request: HTML request
+    :return: response: HTML response ili redirect na rezervacije nakon uspešnog dodavanja
+    """
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
@@ -110,12 +194,44 @@ def dodaj_rezervaciju(request):
         except Sto.DoesNotExist:
             return render(request, 'menadzer/napravi_rezervaciju.html', {
                 'stolovi': Sto.objects.all(),
-                'error': 'Izabrani sto ne postoji.'
+                'error': 'Izabrani sto ne postoji.',
+                'now': timezone.now(),
             })
 
+        # Convert to datetime object (timezone-aware)
+        try:
+            rezervacija_vreme = timezone.make_aware(
+                timezone.datetime.fromisoformat(datum_vreme)
+            )
+        except Exception:
+            return render(request, 'menadzer/napravi_rezervaciju.html', {
+                'stolovi': Sto.objects.all(),
+                'error': 'Neispravan format datuma i vremena.',
+                'now': timezone.now(),
+            })
+
+        # Check for overlapping reservations within ±3 hours for the same table
+        start_window = rezervacija_vreme - timedelta(hours=3)
+        end_window = rezervacija_vreme + timedelta(hours=3)
+
+        overlap = Rezervacija.objects.filter(
+            sto=sto,
+            datum_vreme__gte=start_window,
+            datum_vreme__lte=end_window,
+            status="U TOKU"
+        ).exists()
+
+        if overlap:
+            return render(request, 'menadzer/napravi_rezervaciju.html', {
+                'stolovi': Sto.objects.all(),
+                'error': f"Sto {sto.id} je već rezervisan unutar 3 sata od izabranog vremena.",
+                'now': timezone.now(),
+            })
+
+        # Create reservation if all checks pass
         Rezervacija.objects.create(
             sto=sto,
-            datum_vreme=datum_vreme,
+            datum_vreme=rezervacija_vreme,
             ime=ime,
             status="U TOKU"
         )
@@ -128,6 +244,27 @@ def dodaj_rezervaciju(request):
     })
 
 def raspored_po_smenama(request):
+    """
+    **Opis**
+
+    Prikazuje raspored :model:`projekat.Smena` za trenutnu nedelju. Svaki dan prikazuje :model:`projekat.Zaposleni` po smenama.
+
+    **Context**
+
+    ``week_dates``
+        Lista datuma za trenutnu nedelju (ponedeljak → nedelja).
+    ``firstShift``
+        Lista lista konobara u prvoj smeni (08:00-16:00) po danima.
+    ``secondShift``
+        Lista lista konobara u drugoj smeni (16:00-00:00) po danima.
+
+    **Template**
+
+    :template:`menadzer/raspored.html`
+
+    :param: request: HTML request
+    :return: response: HTML response ili redirect ako nije menadžer
+    """
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
@@ -161,6 +298,34 @@ def raspored_po_smenama(request):
     })
 
 def dodaj_raspored_po_smenama(request):
+    """
+    **Opis**
+
+    Prikazuje formu za kreiranje rasporeda :model:`projekat.Smena` za sledeću nedelju.
+    Omogućava pregled postojećih :model:`projekat.Zaposleni` po smenama i dodavanje novih.
+
+    **Context**
+
+    ``shifts``
+        Lista stringova naziva smena.
+    ``week_dates``
+        Lista datuma sledeće nedelje (ponedeljak → nedelja).
+    ``firstShift``
+        Lista lista konobara u prvoj smeni (08:00-16:00) po danima.
+    ``secondShift``
+        Lista lista konobara u drugoj smeni (16:00-00:00) po danima.
+    ``week_data_first``
+        Lista tuple (datum, lista konobara prve smene) za lakše iteriranje u template-u.
+    ``week_data_second``
+        Lista tuple (datum, lista konobara druge smene) za template.
+
+    **Template**
+
+    :template:`menadzer/napravi_raspored.html`
+
+    :param: request: HTML request
+    :return: response: HTML response ili redirect ako nije menadžer
+    """
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
@@ -202,6 +367,30 @@ def dodaj_raspored_po_smenama(request):
         'week_data_second': week_data_second
     })
 def dodaj_konobara(request):
+    """
+    **Opis**
+
+    Omogućava dodavanje :model:`projekat.Zaposleni` u određenu :model:`projekat.Smena` za određeni datum.
+    Prikazuje dostupne :model:`projekat.Zaposleni` i već dodeljene.
+
+    **Context**
+
+    ``date``
+        Datum smene.
+    ``shift``
+        Broj smene (1 ili 2).
+    ``assigned_konobari``
+        Lista konobara koji su već dodeljeni toj smeni.
+    ``available_konobari``
+        Lista konobara koji nisu dodeljeni toj smeni.
+
+    **Template**
+
+    :template:`menadzer/dodaj_konobara.html`
+
+    :param: request: HTML request
+    :return: response: HTML response ili update rasporeda nakon POST
+    """
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
@@ -277,6 +466,23 @@ def dodaj_konobara(request):
     })
 
 def stanje_artikala(request):
+    """
+    **Opis**
+
+    Prikazuje stanje svih :model:`projekat.Artikal` u menadžerskom delu.
+
+    **Context**
+
+    ``artikli``
+        Lista svih :model:`projekat.Artikal`.
+
+    **Template**
+
+    :template:`menadzer/stanje.html`
+
+    :param: request: HTML request
+    :return: response: HTML response ili redirect ako nije menadžer
+    """
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
@@ -285,6 +491,25 @@ def stanje_artikala(request):
     return render(request, 'menadzer/stanje.html', {'artikli': artikli})
 
 def statistika(request):
+    """
+    **Opis**
+
+    Prikazuje formu za izbor :model:`projekat.Artikal`/:model:`projekat.TipArtikla` i vremenskog intervala za generisanje statistike.
+
+    **Context**
+
+    ``artikli``
+        Lista svih :model:`projekat.Artikal`.
+    ``tipovi``
+        Lista svih :model:`projekat.TipArtikla`.
+
+    **Template**
+
+    :template:`menadzer/statistika.html`
+
+    :param: request: HTML request
+    :return: response: HTML response ili redirect ako nije menadžer
+    """
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
@@ -297,6 +522,27 @@ def statistika(request):
     })
 
 def napravi_statistiku(request):
+    """
+    **Opis**
+
+    Generiše statistiku prometa :model:`projekat.Artikal` u zadatom vremenskom intervalu i po :model:`projekat.TipArtikla`/:model:`projekat.Artikal`.
+
+    **Context**
+
+    ``statistika``
+        Dictionary {naziv_artikla: ukupna_suma}.
+    ``naziv_filtera``
+        Naziv tipa ili artikla po kojem je filtrirano.
+    ``interval``
+        Vremenski interval u danima.
+
+    **Template**
+
+    :template:`menadzer/statistika_rezultat.html`
+
+    :param: request: HTML request
+    :return: response: HTML response sa statistikom ili redirect na statistika formu
+    """
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
@@ -349,6 +595,25 @@ def napravi_statistiku(request):
         # Ako neko dođe GET-om
     return redirect('statistika')
 def qr_kod(request):
+    """
+    **Opis**
+
+    Generiše QR kod za :model:`projekat.Sto` koji vodi na URL.
+
+    **Context**
+
+    ``stolovi``
+        Lista svih :model:`projekat.Sto`.
+    ``qr``
+        Base64 enkodovan QR kod slike (ako je POST).
+
+    **Template**
+
+    :template:`menadzer/qr_kod.html`
+
+    :param: request: HTML request
+    :return: response: HTML response sa formom i generisanim QR kodom
+    """
     if request.method == "POST":
         id = int(request.POST['sto_id'])
         buffer = generate_qr(id)
@@ -358,6 +623,20 @@ def qr_kod(request):
     return render(request, 'menadzer/qr_kod.html', {'stolovi': Sto.objects.all(), 'qr': qr})
 
 def get_local_ip():
+    """
+    **Opis**
+
+    Dobija lokalnu IP adresu servera kako bi se mogao generisati URL za QR kod.
+
+    **Return**
+
+    ``ip``
+        String lokalne IP adrese servera (npr. '192.168.1.100').
+
+    **Napomena**
+
+    Koristi UDP socket konekciju ka Google DNS (8.8.8.8) da odredi lokalnu adresu, bez slanja podataka.
+    """
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
         s.connect(("8.8.8.8", 80))
@@ -367,6 +646,27 @@ def get_local_ip():
     return ip
 
 def generate_qr(id):
+    """
+    **Opis**
+
+    Generiše QR kod za :model:`projekat.Sto` sa zadatim ID-jem, koji vodi na URL ulaza korisnika.
+
+    **Parametri**
+
+    ``id``
+        Identifikator :model:`projekat.Sto`.
+
+    **Return**
+
+    ``buffer``
+        BytesIO objekat koji sadrži PNG sliku QR koda.
+
+    **Detalji**
+
+    - Dobija lokalnu IP adresu servera preko `get_local_ip`.
+    - Kreira URL u formatu ``http://<IP>:8000/projekat/ulaz/<id>/``.
+    - QR kod ima crni foreground i beli background, veličina box-a 10, border 4.
+    """
     ip = get_local_ip()
     url = f"http://{ip}:8000/projekat/ulaz/{id}/"
 
