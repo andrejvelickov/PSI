@@ -1,25 +1,22 @@
+<!-- Lazar Stanivukovic 0590/2022 -->
 {% extends 'menadzer/template.html' %}
 {% block title %}Dostava{% endblock %}
 
 {% block content %}
 <main style="padding: 20px 20px 20px 40px; background-color: white;">
 
-    <a href="{% url 'dodaj_dostavu' %}">
-        <button type="button" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
-            Napravi novu dostavu
-        </button>
-    </a>
+
 
     <h2 style="margin: 25px 0 15px;">Aktuelne dostave:</h2>
 
     <table style="border-collapse: collapse; width: auto; text-align: center; border: 1px solid #ccc;">
         <thead>
-            <tr style="background-color: #f0f0f0;">
-                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">ID</th>
-                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Artikal</th>
-                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Količina</th>
+            <tr style="background-color: #a30000;">
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap; color: white">ID</th>
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap; color: white">Artikal</th>
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap; color: white">Količina</th>
 
-                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap;">Status</th>
+                <th style="padding: 10px 15px; border: 1px solid #ccc; font-weight: bold; white-space: nowrap ; color: white">Status</th>
             </tr>
         </thead>
         <tbody>
@@ -40,6 +37,10 @@
             {% endfor %}
         </tbody>
     </table>
-
+<a href="{% url 'dodaj_dostavu' %}">
+        <button type="button" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
+            Napravi novu dostavu
+        </button>
+    </a>
 </main>
 {% endblock %}

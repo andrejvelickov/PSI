@@ -1,12 +1,13 @@
+<!-- Lazar Stanivukovic 0590/2022 -->
 {% extends 'menadzer/template.html' %}
 {% block title %}Rezultati statistike{% endblock %}
 {% block content %}
 <h2>Statistika{% if tip %} za tip "{{ tip.naziv }}"{% endif %} (poslednjih {{ interval }} dana)</h2>
 
 <table border="1" cellpadding="8" cellspacing="0" style="margin-top: 20px;">
-    <tr>
-        <th>Artikal</th>
-        <th>Ukupan prihod (RSD)</th>
+    <tr style="background-color: #a30000">
+        <th style="color: white">Artikal</th>
+        <th style="color: white">Ukupan prihod (RSD)</th>
     </tr>
     {% for artikal, prihod in statistika.items %}
     <tr>

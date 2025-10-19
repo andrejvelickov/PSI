@@ -1,37 +1,62 @@
+<!-- Lazar Stanivukovic 0590/2022 -->
 {% extends 'menadzer/template.html' %}
 
 {% block title %}Dodaj konobara{% endblock %}
 
 {% block content %}
 <main>
-    <table style="border-collapse: collapse; margin-top: 20px;">
-        <tr>
-            <td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">Datum</td>
-            <td style="padding: 8px; border: 1px solid #ccc;">18.08.2025.</td>
-        </tr>
-        <tr>
-            <td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">Vreme</td>
-            <td style="padding: 8px; border: 1px solid #ccc;">16:00h - 00:00h</td>
-        </tr>
-        <tr>
-            <td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">Upošljeni konobari</td>
-            <td style="padding: 8px; border: 1px solid #ccc;"></td>
-        </tr>
-    </table>
+    <form method="POST">
+        {% csrf_token %}
+        <table style="border-collapse: collapse; margin-top: 20px; width: auto;">
+            <!-- First row: Date -->
+            <tr style="font-weight: bold;">
+                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">Datum</td>
+                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+                    {{ date|date:"d.m.Y." }}
+                </td>
+            </tr>
 
-    <p>
-        <select style="padding: 8px; font-size: 1em; width: 200px; margin-top: 5px;">
-            <option>Andrej Veličkov</option>
-            <option>Lazar Stanivuković</option>
-            <option>Sofija Pavlović</option>
-            <option>Aleksa Sekulić</option>
-        </select>
-    </p>
+            <!-- Second row: Shift -->
+            <tr style="font-weight: bold;">
+                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">Smena</td>
+                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+                    {% if shift == "1" %}
+                        08:00h - 16:00h
+                    {% elif shift == "2" %}
+                        16:00h - 00:00h
+                    {% endif %}
+                </td>
+            </tr>
 
-    <a href="{% url 'dodaj_konobara_u_raspored' %}">
-        <button type="button" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
+            <!-- Third row: Assigned workers -->
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;">Upošljeni konobari</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">
+                    {% for worker in assigned_konobari %}
+                        {{ worker }}<br>
+                    {% empty %}
+                        Nema konobara u ovoj smeni
+                    {% endfor %}
+                </td>
+            </tr>
+        </table>
+
+        <!-- Dropdown to add new worker -->
+        <p style="margin-top: 15px;">
+            <label for="worker"><strong>Dodaj konobara:</strong></label>
+            <select name="worker" id="worker" required style="padding: 6px; font-size: 1em; margin-left: 10px;">
+                <option value="" disabled selected>Odaberite konobara</option>
+                {% for worker in available_konobari %}
+                    <option value="{{ worker.id }}">{{ worker }}</option>
+                {% empty %}
+                    <option disabled>Nema dostupnih konobara</option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <button type="submit" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
             Sačuvaj
         </button>
-    </a>
+    </form>
 </main>
 {% endblock %}

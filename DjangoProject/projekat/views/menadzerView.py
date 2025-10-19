@@ -1,13 +1,14 @@
+# Lazar Stanivukovic 0590/2022
 import base64
-from datetime import datetime, timedelta
+import json
+from datetime import datetime, timedelta, date
 from io import BytesIO
 import socket
-
+from django.utils import timezone
 import qrcode
+from django.http import JsonResponse
 from django.shortcuts import render, redirect
-
-
-from projekat.models import Artikal, TipArtikla, Stavka, Sto, Dostava, Rezervacija
+from projekat.models import Artikal, TipArtikla, Stavka, Sto, Dostava, Rezervacija, Smena, Zaposleni
 from projekat.views.utils import redirect_by_role
 
 
@@ -71,6 +72,22 @@ def rezervacije(request):
         return redirect('prijava')
     if request.user.zap.tip != 'M':
         return redirect_by_role(request.user)
+
+    # --- Handle AJAX update request ---
+    if request.method == "POST" and request.headers.get("x-requested-with") == "XMLHttpRequest":
+        data = json.loads(request.body)
+        rezervacija_id = data.get('id')
+        new_status = data.get('status')
+
+        try:
+            rez = Rezervacija.objects.get(id=rezervacija_id)
+            rez.status = new_status
+            rez.save()
+            return JsonResponse({'success': True})
+        except Rezervacija.DoesNotExist:
+            return JsonResponse({'success': False, 'error': 'Rezervacija ne postoji'}, status=404)
+
+    # --- Regular GET request ---
     aktivne_rezervacije = Rezervacija.objects.filter(status="U TOKU")
 
     return render(request, 'menadzer/rezervacija.html', {
@@ -106,7 +123,8 @@ def dodaj_rezervaciju(request):
         return redirect('rezervacije')
 
     return render(request, 'menadzer/napravi_rezervaciju.html', {
-        'stolovi': Sto.objects.all()
+        'stolovi': Sto.objects.all(),
+        'now': timezone.now(),
     })
 
 def raspored_po_smenama(request):
@@ -114,33 +132,149 @@ def raspored_po_smenama(request):
         return redirect('prijava')
     if request.user.zap.tip != 'M':
         return redirect_by_role(request.user)
-    shifts = range(7)
-    return render(request, 'menadzer/raspored.html',{'shifts': shifts})
+
+    today = date.today()
+    monday = today - timedelta(days=today.weekday())
+    week_dates = [monday + timedelta(days=i) for i in range(7)]
+
+    smene = Smena.objects.filter(datum__in=week_dates)
+
+    # Store multiple workers per day/shift as lists
+    firstShiftDict = {day: [] for day in week_dates}  # 08:00 - 16:00
+    secondShiftDict = {day: [] for day in week_dates}  # 16:00 - 00:00
+
+    for s in smene:
+        name = s.konobar.user.get_full_name()
+        if s.broj_smene == 1:
+            firstShiftDict[s.datum].append(name)
+        elif s.broj_smene == 2:
+            secondShiftDict[s.datum].append(name)
+
+    # Keep them as lists (don’t join)
+    firstShift = [firstShiftDict[day] for day in week_dates]
+    secondShift = [secondShiftDict[day] for day in week_dates]
+
+    return render(request, 'menadzer/raspored.html', {
+        'week_dates': week_dates,
+        'firstShift': firstShift,
+        'secondShift': secondShift
+    })
 
 def dodaj_raspored_po_smenama(request):
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
         return redirect_by_role(request.user)
-    shifts = ["08:00h - 16:00h", "16:00h - 00:00h"]
-    return render(request, 'menadzer/napravi_raspored.html',{'shifts': shifts})
 
+    shifts = ["08:00h - 16:00h", "16:00h - 00:00h"]
+
+    # Next week dates (Monday → Sunday)
+    today = date.today()
+    next_monday = today + timedelta(days=(7 - today.weekday()))
+    week_dates = [next_monday + timedelta(days=i) for i in range(7)]
+
+    # Fetch existing shifts for next week
+    smene = Smena.objects.filter(datum__in=week_dates)
+
+    # Store multiple workers per day/shift as lists
+    firstShiftDict = {day: [] for day in week_dates}  # 08:00 - 16:00
+    secondShiftDict = {day: [] for day in week_dates}  # 16:00 - 00:00
+
+    for s in smene:
+        name = s.konobar.user.get_full_name()
+        if s.broj_smene == 1:
+            firstShiftDict[s.datum].append(name)
+        elif s.broj_smene == 2:
+            secondShiftDict[s.datum].append(name)
+
+    # Convert dicts to ordered lists matching week_dates
+    firstShift = [firstShiftDict[day] for day in week_dates]
+    secondShift = [secondShiftDict[day] for day in week_dates]
+    # Add zipped lists for easier template looping
+    week_data_first = list(zip(week_dates, firstShift))
+    week_data_second = list(zip(week_dates, secondShift))
+    return render(request, 'menadzer/napravi_raspored.html', {
+        'shifts': shifts,
+        'week_dates': week_dates,
+        'firstShift': firstShift,
+        'secondShift': secondShift,
+        'week_data_first': week_data_first,
+        'week_data_second': week_data_second
+    })
 def dodaj_konobara(request):
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
         return redirect_by_role(request.user)
 
-    return  render(request, 'menadzer/dodaj_konobara.html')
+    date_str = request.GET.get('date')  # 'YYYY-MM-DD'
+    shift = request.GET.get('shift')  # '1' or '2'
 
-def dodaj_konobara_u_raspored(request):
-    if not request.user.is_authenticated:
-        return redirect('prijava')
-    if request.user.zap.tip != 'M':
-        return redirect_by_role(request.user)
-    # neka logika ubacivanja konobara u raspored
-    shifts = ["08:00h - 16:00h", "16:00h - 00:00h"]
-    return render(request, 'menadzer/napravi_raspored.html',{'shifts': shifts})
+    # Convert date string to date object
+    datum = date.fromisoformat(date_str)
+
+    # Fetch all konobari
+    all_konobari = Zaposleni.objects.filter(tip='K')
+
+    # Fetch workers already assigned for this date and shift
+    assigned_workers_ids = Smena.objects.filter(datum=datum, broj_smene=int(shift)).values_list('konobar', flat=True)
+    assigned_konobari = all_konobari.filter(id__in=assigned_workers_ids)
+
+    # Workers not assigned yet
+    available_konobari = all_konobari.exclude(id__in=assigned_workers_ids)
+
+    if request.method == "POST":
+        selected_worker_id = request.POST.get('worker')
+        if selected_worker_id:
+            worker_obj = Zaposleni.objects.get(id=selected_worker_id)
+            # Create new Smena entry
+            Smena.objects.create(konobar=worker_obj, datum=datum, broj_smene=int(shift))
+
+        # After saving, redirect to napravi_raspored page
+        shifts = ["08:00h - 16:00h", "16:00h - 00:00h"]
+
+        # Next week dates (Monday → Sunday)
+        today = date.today()
+        next_monday = today + timedelta(days=(7 - today.weekday()))
+        week_dates = [next_monday + timedelta(days=i) for i in range(7)]
+
+        # Fetch existing shifts for next week
+        smene = Smena.objects.filter(datum__in=week_dates)
+
+        # Store multiple workers per day/shift as lists
+        firstShiftDict = {day: [] for day in week_dates}  # 08:00 - 16:00
+        secondShiftDict = {day: [] for day in week_dates}  # 16:00 - 00:00
+
+        for s in smene:
+            name = s.konobar.user.get_full_name()
+            if s.broj_smene == 1:
+                firstShiftDict[s.datum].append(name)
+            elif s.broj_smene == 2:
+                secondShiftDict[s.datum].append(name)
+
+        # Convert dicts to ordered lists matching week_dates
+        firstShift = [firstShiftDict[day] for day in week_dates]
+        secondShift = [secondShiftDict[day] for day in week_dates]
+
+        # Add zipped lists for easier template looping
+        week_data_first = list(zip(week_dates, firstShift))
+        week_data_second = list(zip(week_dates, secondShift))
+
+        return render(request, 'menadzer/napravi_raspored.html', {
+            'shifts': shifts,
+            'week_dates': week_dates,
+            'firstShift': firstShift,
+            'secondShift': secondShift,
+            'week_data_first': week_data_first,
+            'week_data_second': week_data_second
+        })
+
+    return render(request, 'menadzer/dodaj_konobara.html', {
+        'date': datum,
+        'shift': shift,
+        'assigned_konobari': assigned_konobari,
+        'available_konobari': available_konobari
+    })
 
 def stanje_artikala(request):
     if not request.user.is_authenticated:

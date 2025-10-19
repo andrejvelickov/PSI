@@ -1,29 +1,55 @@
+<!-- Lazar Stanivukovic 0590/2022 -->
 {% extends 'menadzer/template.html' %}
-
-{% block title %}Napravi raspored{% endblock %}
+{% block title %}Raspored{% endblock %}
 
 {% block content %}
-<main>
+<main style="padding: 20px 20px 20px 40px; background-color: white;">
+    <h2 style="margin-bottom: 15px;">Raspored za sledecu nedelju</h2>
+
     <table style="border-collapse: collapse;">
-        <tr>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;"></td>
-            {% for _ in "1234567"|make_list %}
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">18.08.2025.</td>
+        <!-- Table header: empty first cell + dates -->
+        <tr style="background-color: #a30000">
+            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center; color: white"></td>
+            {% for day in week_dates %}
+                <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;color: white">
+                    {{ day|date:"d.m.Y." }}
+                </td>
             {% endfor %}
         </tr>
 
-        {% for shift in shifts %}
+        <!-- First shift 08:00 - 16:00 -->
         <tr>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">{{ shift }}</td>
-            {% for _ in "1234567"|make_list %}
-            <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
-                <a href="{% url 'dodaj_konobara' %}">
-                    <button type="button" style="padding: 5px 10px; font-size: 1em; font-weight: bold;">+</button>
-                </a>
+            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center; background-color: #a30000; color: white;">
+                08:00h<br>-<br>16:00h
             </td>
+            {% for day, workers in week_data_first %}
+                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+                    {% for worker in workers %}
+                        {{ worker }}<br>
+                    {% endfor %}
+                    <a href="{% url 'dodaj_konobara' %}?date={{ day|date:'Y-m-d' }}&shift=1">
+                        <button type="button" style="padding: 5px 10px; font-size: 1em; font-weight: bold; margin-top: 10px;">+</button>
+                    </a>
+                </td>
             {% endfor %}
         </tr>
-        {% endfor %}
+
+        <!-- Second shift 16:00 - 00:00 -->
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center; background-color: #a30000; color: white;">
+                16:00h<br>-<br>00:00h
+            </td>
+            {% for day, workers in week_data_second %}
+                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+                    {% for worker in workers %}
+                        {{ worker }}<br>
+                    {% endfor %}
+                    <a href="{% url 'dodaj_konobara' %}?date={{ day|date:'Y-m-d' }}&shift=2">
+                        <button type="button" style="padding: 5px 10px; font-size: 1em; font-weight: bold; margin-top: 10px;">+</button>
+                    </a>
+                </td>
+            {% endfor %}
+        </tr>
     </table>
 
     <a href="{% url 'raspored_po_smenama' %}">

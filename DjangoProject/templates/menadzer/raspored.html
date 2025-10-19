@@ -1,36 +1,56 @@
+<!-- Lazar Stanivukovic 0590/2022 -->
 {% extends 'menadzer/template.html' %}
-{% block title %} Raspored
-{% endblock %}
+{% block title %}Raspored{% endblock %}
 
 {% block content %}
-<main>
+<main style="padding: 20px 20px 20px 40px; background-color: white;">
+    <h2 style="margin-bottom: 15px;">Raspored za trenutnu nedelju</h2>
+
     <table style="border-collapse: collapse;">
-        <tr>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;"></td>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">11.08.2025.</td>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">12.08.2025.</td>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">13.08.2025.</td>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">14.08.2025.</td>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">15.08.2025.</td>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">16.08.2025.</td>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">17.08.2025.</td>
-        </tr>
-        <tr>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">08:00h<br>-<br>16:00h</td>
-            {% for _ in shifts %}
-            <td style="padding: 10px; border: 1px solid #ccc; text-align: center;"></td>
+        <!-- Table header: empty first cell + dates -->
+        <tr style="background-color: #a30000">
+            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center; color: white"></td>
+            {% for day in week_dates %}
+                <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;color: white">
+                    {{ day|date:"d.m.Y." }}
+                </td>
             {% endfor %}
         </tr>
+
+        <!-- First shift 08:00 - 16:00 -->
         <tr>
-            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center;">16:00h<br>-<br>00:00h</td>
-            {% for _ in shifts %}
-            <td style="padding: 10px; border: 1px solid #ccc; text-align: center;"></td>
+            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center; background-color: #a30000; color: white;">
+                08:00h<br>-<br>16:00h
+            </td>
+            {% for workers in firstShift %}
+                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+                    {% for worker in workers %}
+                        {{ worker }}<br>
+                    {% endfor %}
+                </td>
+            {% endfor %}
+        </tr>
+
+        <!-- Second shift 16:00 - 00:00 -->
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold; text-align: center; background-color: #a30000; color: white;">
+                16:00h<br>-<br>00:00h
+            </td>
+            {% for workers in secondShift %}
+                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+                    {% for worker in workers %}
+                        {{ worker }}<br>
+                    {% endfor %}
+                </td>
             {% endfor %}
         </tr>
     </table>
 
     <a href="{% url 'dodaj_raspored_po_smenama' %}">
-        <button type="button" style="padding: 10px 24px; font-size: 1em; font-weight: bold; background-color: #a30000; color: white; border: 1px solid #000; border-radius: 4px; cursor: pointer; margin-top: 20px;">
+        <button type="button"
+                style="padding: 10px 24px; font-size: 1em; font-weight: bold;
+                       background-color: #a30000; color: white; border: 1px solid #000;
+                       border-radius: 4px; cursor: pointer; margin-top: 20px;">
             Napravi novi raspored
         </button>
     </a>

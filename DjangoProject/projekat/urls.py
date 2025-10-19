@@ -47,7 +47,6 @@ urlpatterns = [
     path('menadzer/statistika/', statistika, name='statistika'),
     path('menadzer/qr_kod/', qr_kod, name='qr_kod'),
     path('projekat/menadzer/dodaj_konobara', dodaj_konobara, name='dodaj_konobara'),
-    path('projekat/menadzer/dodaj_konobara_u_raspored', dodaj_konobara_u_raspored, name='dodaj_konobara_u_raspored'),
     path('projekat/menadzer/napravi_statistiku', napravi_statistiku, name='napravi_statistiku'),
 
 
