@@ -1,3 +1,5 @@
+// Sofija Pavlovic 0340/2022
+
 document.addEventListener("DOMContentLoaded", () => {
     const floor = document.querySelector(".floor");
     const saveBtn = document.querySelector(".save-btn");
@@ -53,11 +55,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (mode === "prostor") {
-            cell.classList.remove("table", "round", "empty-cell");
+            cell.classList.remove("table", "round");
             if (cell.classList.contains("blocked-cell")) {
                 cell.classList.remove("blocked-cell");
+                cell.classList.add("empty-cell");
                 state[key].blocked = false;
             } else {
+                cell.classList.remove("empty-cell");
                 cell.classList.add("blocked-cell");
                 state[key].blocked = true;
                 state[key].sto = false;
@@ -69,12 +73,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (mode === "stolovi") {
             if (cell.classList.contains("table")) {
-                cell.classList.remove("table");
+                cell.classList.remove("table", "round");
+                cell.classList.add("empty-cell");
                 state[key].sto = false;
                 state[key].broj_stola = null;
                 cell.textContent = "";
             } else {
-                cell.classList.remove("blocked-cell");
+                cell.classList.remove("blocked-cell", "empty-cell");
                 cell.classList.add("table", "round");
                 state[key].sto = true;
                 state[key].blocked = false;
@@ -99,13 +104,13 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             if (response.ok) {
-                alert("✅ Raspored uspešno sačuvan!");
+                alert("Raspored uspešno sačuvan!");
             } else {
-                alert("⚠️ Greška pri čuvanju rasporeda.");
+                alert("Greška pri čuvanju rasporeda.");
             }
         } catch (err) {
             console.error(err);
-            alert("⚠️ Greška pri komunikaciji sa serverom.");
+            alert("Greška pri komunikaciji sa serverom.");
         }
     });
 });
