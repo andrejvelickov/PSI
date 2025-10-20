@@ -1,0 +1,35 @@
+/* Andrej Velickov 0569/2022 */
+main {
+    padding: 20px 20px 20px 40px;
+    background-color: white;
+}
+
+main h2 {
+    margin-bottom: 15px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 70%;
+}
+
+table td {
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: center;
+    font-size: xx-large;
+}
+
+table tr:first-child td {
+    font-weight: bold;
+    background-color: #00a300;
+    color: white;
+    font-size: medium;
+}
+
+table tr td:first-child {
+    font-weight: bold;
+    background-color: #00a300;
+    color: white;
+    font-size: medium;
+}
