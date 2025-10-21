@@ -1,9 +1,14 @@
 #Andrej Velickov 0569/2022
 from datetime import date, timedelta
+from itertools import zip_longest
 
-from django.shortcuts import render, redirect
+from django.db.models import F
+from django.http import JsonResponse
+from django.shortcuts import render, redirect, get_object_or_404
+import json
 
-from projekat.models import Recenzija, Smena
+from projekat.models import Recenzija, Smena, Polje, Sto, Stavka, Artikal, Racun
+from projekat.views.adminView import artikli
 from projekat.views.utils import redirect_by_role
 
 def konobar(request):
@@ -98,10 +103,122 @@ def smene(request):
     })
 
 def stolovi(request):
-    return render(request)
+    """
+     **Opis**
 
-def racun(request):
-    return render(request)
+        Prikazuje sve :model:`projekat.Polja` u :model:`projekat.Sto` koji su ukljuceni u raspored prostora.
+
+        **Context**
+
+        ``polja``
+            Niz :model:`projekat.Polja`.
+
+        **Template**
+
+        :template:`admin/raspored_stolova.html`
+
+        :param: request: HTML request
+        :return: response: HTML response
+    """
+    if not request.user.is_authenticated:
+        return redirect('prijava')
+
+    if request.user.zap.tip != 'K':
+        return redirect_by_role(request.user)
+
+    width, height = 10, 7
+    cell_size = 65
+
+    polja = {(p.x, p.y): p for p in Polje.objects.all()}
+    stolovi = list(Sto.objects.select_related("polje").all())
+
+    stolovi.sort(key=lambda s: (s.polje.y, s.polje.x))
+
+    broj_map = {}
+    for i, sto in enumerate(stolovi, start=1):
+        broj_map[sto.polje_id] = i
+
+    polja_data = []
+    for y in range(height):
+        for x in range(width):
+            polje = polja.get((x, y))
+            if polje:
+                sto = next((s for s in stolovi if s.polje_id == polje.id), None)
+                blokirano = not bool(sto)
+                polja_data.append({
+                    "x": x * cell_size,
+                    "y": y * cell_size,
+                    "blokirano": blokirano,
+                    "sto_id": sto.id if sto else None,
+                    "broj_stola": broj_map.get(polje.id) if sto else None
+                })
+            else:
+                polja_data.append({
+                    "x": x * cell_size,
+                    "y": y * cell_size,
+                    "blokirano": False,
+                    "sto_id": None,
+                    "broj_stola": None
+                })
+
+    return render(request, "konobar/stolovi.html", {"polja": polja_data})
+
+def racun(request, id):
+
+    if not request.user.is_authenticated:
+        return redirect('prijava')
+
+    if request.user.zap.tip != 'K':
+        return redirect_by_role(request.user)
+
+    if request.method == "POST":
+        id1 = request.POST.get("id")
+
+        taStavka = get_object_or_404(Stavka, id=id1)
+
+        kolicinaArtikal = taStavka.artikal.kolicina_na_stanju
+        cenaArtikal = taStavka.artikal.cena
+
+        kolicinaStavka = taStavka.kolicina
+        cenaStavka = taStavka.cena
+
+
+        action = request.POST.get("action")
+
+        if action == "inc":
+            Stavka.objects.filter(id=id1).update(kolicina = kolicinaStavka + 1)
+            Stavka.objects.filter(id=id1).update(cena = cenaStavka + cenaArtikal)
+            Artikal.objects.filter(id=taStavka.artikal.id).update(kolicina_na_stanju = F("kolicina_na_stanju") - 1)
+
+        else:
+            Stavka.objects.filter(id=id1).update(kolicina=kolicinaStavka - 1)
+            Stavka.objects.filter(id=id1).update(cena=cenaStavka - cenaArtikal)
+            Artikal.objects.filter(id=taStavka.artikal.id).update(kolicina_na_stanju=F("kolicina_na_stanju") + 1)
+
+        return redirect('racun', id)
+
+    racunId = Racun.objects.filter(sto=id).first()
+
+    if racunId is None:
+        stavke_list = []
+        return render(request, "konobar/racun.html", {"stavke": stavke_list})
+
+    stavke = Stavka.objects.filter(racun=racunId.id)
+    stavke_list = []
+
+    for s in stavke:
+
+        stavke_list.append({
+            'id': s.id,
+            'naziv': s.artikal.naziv,
+            'kolicina': s.kolicina,
+            'jcena': s.artikal.cena,
+            'cena': s.cena,
+            'preostala_kolicina': s.artikal.kolicina_na_stanju
+        })
+
+
+    return render(request, "konobar/racun.html", {"stavke": stavke_list})
 
 def stavka(request):
     return render(request)

@@ -1,0 +1,79 @@
+<!-- Andrej Velickov 0569/2022 -->
+{% extends 'konobar/template.html' %}
+{% load static %}
+
+{% block title %} Račun {% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/konobar/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/konobar/racun.css' %}">
+{% endblock %}
+{% block content %}
+<h1>Pregled računa</h1>
+    <h2>Konobar: konobar</h2>
+    <h2>Broj stola: broj_stola</h2>
+    
+    {% if stavke|length == 0 %}
+        <br>
+        <h2>Dati sto trenutno nema otvoren račun.</h2>
+        <h2>Možete otvoriti račun dodavanjem nove stavke na račun klikom na "Nova stavka".</h2>
+        <br>
+        <a href="{% url 'stavka' %}">
+        <button type="button" class="add-button">
+            Nova stavka
+        </button>
+        </a>
+        
+    {% else %}
+        <table>
+            <th>Artikal</th>
+            <th>Količina</th>
+            <th>Jedinična cena</th>
+            <th>Cena</th>
+            <th></th>
+
+        {% for s in stavke %}
+        <tr>
+            <td class="td1">{{ s.naziv }}</td>
+            <td class="td1">{{ s.kolicina }}</td>
+            <td class="td1">{{ s.jcena }}</td>
+            <td class="td1">{{ s.cena }}</td>
+            <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+                <form method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="id" value="{{ s.id }}">
+                
+                    {% if s.preostala_kolicina == 0 %}
+                        <button style="padding: 5px 10px; font-size: 1em; font-weight: bold; margin-right: 10px;" type="submit" name="action" value="inc" disabled>+</button>
+                    {% else %}
+                        <button style="padding: 5px 10px; font-size: 1em; font-weight: bold; margin-right: 10px;" type="submit" name="action" value="inc">+</button>
+                    {% endif %}
+                
+                    {% if s.kolicina == 0 %}
+                        <button style="padding: 5px 10px; font-size: 1em; font-weight: bold;" type="submit" name="action" value="dec" disabled>-</button>
+                    {% else %}
+                        <button style="padding: 5px 10px; font-size: 1em; font-weight: bold;" type="submit" name="action" value="dec">-</button>
+                    {% endif %}
+
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+        </table>
+        <div>
+        <a href="{% url 'stavka' %}">
+            <button type="button" class="add-button">
+                Nova stavka
+            </button>
+        </a>
+        </div>
+        <div>
+        <a href="{% url 'stavka' %}">
+            <button type="button" class="add-button">
+                Zatvori račun
+            </button>
+        </a>
+        </div>
+        
+        
+    {% endif %}
+{% endblock %}
