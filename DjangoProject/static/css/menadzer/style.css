@@ -15,7 +15,7 @@ header {
     padding: 15px 20px;
     font-size: 1.5em;
     font-weight: bold;
-    position: relative;
+    flex-shrink: 0;
 }
 
 .container {
