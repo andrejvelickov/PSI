@@ -31,6 +31,16 @@ table thead tr {
     font-weight: bold;
 }
 
+/* Dropdown za status — sada izgleda isto kao u rezervacijama */
+table select {
+    padding: 8px 10px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: white;
+    cursor: pointer;
+}
+
 /* Dugme za novu dostavu */
 button.napravi-dostavu {
     padding: 10px 24px;

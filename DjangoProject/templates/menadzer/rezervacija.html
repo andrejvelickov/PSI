@@ -9,7 +9,7 @@
 
 {% block content %}
 <main>
-    <script src="{% static 'js/rezervacija.js' %}"></script>
+
     <h2>Aktuelne rezervacije:</h2>
 
     <table>
@@ -30,11 +30,15 @@
                 <td>{{ r.datum_vreme }}</td>
                 <td>{{ r.ime }}</td>
                 <td>
-                    <select onchange="updateStatus({{ r.id }}, this.value)">
-                        <option value="U TOKU" {% if r.status == 'U TOKU' %}selected{% endif %}>U TOKU</option>
-                        <option value="REALIZOVANA" {% if r.status == 'REALIZOVANA' %}selected{% endif %}>REALIZOVANA</option>
-                        <option value="OTKAZANA" {% if r.status == 'OTKAZANA' %}selected{% endif %}>OTKAZANA</option>
-                    </select>
+                    <form method="POST" action="{% url 'rezervacije' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="id" value="{{ r.id }}">
+                        <select name="status" onchange="this.form.submit()">
+                            <option value="U TOKU" {% if r.status == 'U TOKU' %}selected{% endif %}>U TOKU</option>
+                            <option value="REALIZOVANA" {% if r.status == 'REALIZOVANA' %}selected{% endif %}>REALIZOVANA</option>
+                            <option value="OTKAZANA" {% if r.status == 'OTKAZANA' %}selected{% endif %}>OTKAZANA</option>
+                        </select>
+                    </form>
                 </td>
             </tr>
             {% empty %}

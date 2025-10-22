@@ -8,6 +8,7 @@
 
 {% block content %}
 <main>
+    <script src="{% static 'js/dostava.js' %}"></script>
     <h2>Aktuelne dostave:</h2>
 
     <table>
@@ -21,11 +22,17 @@
         </thead>
         <tbody>
             {% for d in dostave %}
-            <tr>
+            <tr id="dostava-{{ d.id }}">
                 <td>{{ d.id }}</td>
                 <td>{{ d.artikal.naziv }}</td>
                 <td>{{ d.kolicina }}</td>
-                <td>{{ d.status }}</td>
+                <td>
+                    <select onchange="updateStatus({{ d.id }}, this.value)">
+                        <option value="U TOKU" {% if d.status == 'U TOKU' %}selected{% endif %}>U TOKU</option>
+                        <option value="REALIZOVANA" {% if d.status == 'REALIZOVANA' %}selected{% endif %}>REALIZOVANA</option>
+                        <option value="OTKAZANA" {% if d.status == 'OTKAZANA' %}selected{% endif %}>OTKAZANA</option>
+                    </select>
+                </td>
             </tr>
             {% empty %}
             <tr>

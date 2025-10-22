@@ -31,11 +31,13 @@ def menadzer(request):
         return redirect_by_role(request.user)
     return render(request, 'menadzer/profil.html')
 
+
 def dostave(request):
     """
     **Opis**
 
-    Prikazuje sve :model:`projekat.Dostava` sa statusom "U TOKU".
+    Prikazuje sve :model:`projekat.Dostava` sa statusom "U TOKU"
+    i omogućava ažuriranje statusa preko AJAX POST zahteva.
 
     **Context**
 
@@ -49,17 +51,42 @@ def dostave(request):
     :param: request: HTML request
     :return: response: HTML response ili redirect ako nije menadžer
     """
+
+    # Autorizacija
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
         return redirect_by_role(request.user)
-        # Fetch all deliveries currently "U TOKU"
+
+    # Ako je POST (AJAX zahtev za promenu statusa)
+    if request.method == "POST" and request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        try:
+            data = json.loads(request.body)
+            dostava_id = data.get("id")
+            new_status = data.get("status")
+
+            d = Dostava.objects.get(id=dostava_id)
+            d.status = new_status
+            d.save()
+
+            # Ako je dostava realizovana, uvećaj količinu artikla
+            if new_status == "REALIZOVANA":
+                artikal = d.artikal
+                artikal.kolicina_na_stanju += d.kolicina
+                artikal.save()
+
+            return JsonResponse({"success": True})
+        except Dostava.DoesNotExist:
+            return JsonResponse({"error": "Dostava ne postoji"}, status=404)
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=500)
+
+    # GET zahtev - prikaz aktivnih dostava
     aktivne_dostave = Dostava.objects.filter(status="U TOKU")
 
     return render(request, 'menadzer/dostava.html', {
         'dostave': aktivne_dostave
     })
-
 def dodaj_dostavu(request):
     """
     **Opis**
@@ -137,20 +164,18 @@ def rezervacije(request):
         return redirect('prijava')
     if request.user.zap.tip != 'M':
         return redirect_by_role(request.user)
-
-    # --- Handle AJAX update request ---
-    if request.method == "POST" and request.headers.get("x-requested-with") == "XMLHttpRequest":
-        data = json.loads(request.body)
-        rezervacija_id = data.get('id')
-        new_status = data.get('status')
-
+    if request.method == "POST":
+        rezervacija_id = request.POST.get('id')
+        new_status = request.POST.get('status')
         try:
             rez = Rezervacija.objects.get(id=rezervacija_id)
             rez.status = new_status
             rez.save()
-            return JsonResponse({'success': True})
         except Rezervacija.DoesNotExist:
-            return JsonResponse({'success': False, 'error': 'Rezervacija ne postoji'}, status=404)
+            pass
+        return redirect('rezervacije')
+
+
 
     # --- Regular GET request ---
     aktivne_rezervacije = Rezervacija.objects.filter(status="U TOKU")
@@ -200,9 +225,11 @@ def dodaj_rezervaciju(request):
 
         # Convert to datetime object (timezone-aware)
         try:
-            rezervacija_vreme = timezone.make_aware(
-                timezone.datetime.fromisoformat(datum_vreme)
-            )
+            naive_datetime = datetime.fromisoformat(datum_vreme)
+            rezervacija_vreme = timezone.make_aware(naive_datetime)
+            # rezervacija_vreme = timezone.make_aware(
+            #     timezone.datetime.fromisoformat(datum_vreme)
+            # )
         except Exception:
             return render(request, 'menadzer/napravi_rezervaciju.html', {
                 'stolovi': Sto.objects.all(),
@@ -557,7 +584,7 @@ def napravi_statistiku(request):
             return redirect('statistika')
 
         interval_dana = int(interval_str)
-        pocetak = datetime.now() - timedelta(days=interval_dana)
+        pocetak = timezone.now() - timedelta(days=interval_dana)
 
         # Odredi da li je izabran tip ili artikal
         artikli = Artikal.objects.all()
