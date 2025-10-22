@@ -1,3 +1,6 @@
+# Aleksa Sekulic 0021/2022
+
+
 """
 URL configuration for DjangoProject project.
 

@@ -1,3 +1,6 @@
+# Aleksa Sekulic 0021/2022
+
+
 from django.shortcuts import redirect
 
 

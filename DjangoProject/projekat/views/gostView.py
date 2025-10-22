@@ -26,7 +26,7 @@ def pocetna(request):
     :param: request: HTML request
     :return: response: HTML response
     """
-    return render(request, 'gost/pocetna.html', {'ime': 'Restoran Franš', 'id': request.session.get('id')})
+    return render(request, 'gost/pocetna.html', {'ime': 'The Three Carrots Pub', 'id': request.session.get('id')})
 
 def karta_pica(request):
     """
