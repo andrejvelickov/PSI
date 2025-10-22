@@ -69,7 +69,7 @@ class Polje(models.Model):
     """
     **Opis**
 
-    Predstavlja jedno polje koje je deo lokala. Polja koja nisu deo se ne čuvaju.
+    Predstavlja polja koja su stolovi i polja koja nisu deo lokala.
     """
     x = models.IntegerField()
     y = models.IntegerField()

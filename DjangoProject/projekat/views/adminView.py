@@ -111,6 +111,7 @@ def dodaj_zaposlenog(request):
         form = ZaposleniForm(request.POST)
         if form.is_valid():
             data = form.cleaned_data
+
             user = User.objects.create_user(
                 username=data['username'],
                 first_name=data['first_name'],
@@ -118,13 +119,23 @@ def dodaj_zaposlenog(request):
                 email=data['email'],
                 password=data['password']
             )
+
+            if data['tip'] == 'A':
+                user.is_staff = True
+                user.is_superuser = True
+                user.save()
+            else:
+                user.is_staff = False
+                user.is_superuser = False
+                user.save()
+
             Zaposleni.objects.create(user=user, tip=data['tip'])
+
             return redirect('zaposleni')
     else:
         form = ZaposleniForm()
 
     return render(request, 'admin/dodaj_zaposlenog.html', {'form': form})
-
 def artikli(request):
     """
     **Opis**

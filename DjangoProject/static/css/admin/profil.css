@@ -5,9 +5,9 @@ h1{
 }
 table.border {
     border-collapse: collapse;
-    table-layout: fixed;
-    width: 35%;
-    max-width: 500px;
+    table-layout: auto;
+    width: auto;
+    max-width: none;
     margin: 20px 0 0 40px;
 }
 
@@ -15,7 +15,6 @@ table.border td {
     padding: 8px 4px;
     border: 1px solid lightgrey;
     font-size: 1.1em;
-    word-wrap: break-word;
 }
 
 #profilpic{
