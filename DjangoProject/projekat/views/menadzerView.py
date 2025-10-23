@@ -641,6 +641,11 @@ def qr_kod(request):
     :param: request: HTML request
     :return: response: HTML response sa formom i generisanim QR kodom
     """
+    if not request.user.is_authenticated:
+        return redirect('prijava')
+    if request.user.zap.tip != 'M':
+        return redirect_by_role(request.user)
+
     if request.method == "POST":
         id = int(request.POST['sto_id'])
         buffer = generate_qr(id)

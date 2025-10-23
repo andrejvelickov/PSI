@@ -139,7 +139,7 @@ class Recenzija(models.Model):
     """
     racun = models.ForeignKey(Racun, on_delete=models.CASCADE)
     konobar = models.ForeignKey(Zaposleni, on_delete=models.CASCADE)
-    ocena = models.FloatField()
+    ocena = models.IntegerField()
     class Meta:
         db_table = 'recenzija'
 

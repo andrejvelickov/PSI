@@ -101,7 +101,7 @@ def oceni_nas(request):
     if request.method == 'POST':
         id = request.session.get('id')
         if id:
-            ocena = request.POST.get('ocena')
+            ocena = int(request.POST.get('ocena'))
             if ocena:
                 try:
                     sto = Sto.objects.get(id=id)

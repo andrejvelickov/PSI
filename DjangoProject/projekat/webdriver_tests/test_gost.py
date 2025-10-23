@@ -1,4 +1,6 @@
 # Lazar Stanivukovic 0590/2022
+import time
+
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
@@ -83,7 +85,9 @@ class WebdriverTestGost(StaticLiveServerTestCase):
         )
         star.click()
 
-        submit_btn = self.browser.find_element(By.CSS_SELECTOR, "button.confirm-btn")
+        submit_btn = WebDriverWait(self.browser, 5).until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "button.confirm-btn"))
+        )
         submit_btn.click()
 
         WebDriverWait(self.browser, 5).until(
@@ -92,4 +96,5 @@ class WebdriverTestGost(StaticLiveServerTestCase):
         self.assertIn("/projekat/gost/", self.browser.current_url)
 
         # Check that a Recenzija object was created
+        time.sleep(1)
         self.assertTrue(Recenzija.objects.filter(racun=self.racun, konobar=self.konobar).exists())

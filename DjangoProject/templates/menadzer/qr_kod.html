@@ -20,6 +20,6 @@
         <button type="submit">Generiši</button>
     </form>
     {% if qr %}
-        <img src="data:image/png;base64,{{ qr }}" alt="QR Kod">
+        <img src="data:image/png;base64,{{ qr }}" alt="QR Kod" id="QR">
     {% endif %}
 {% endblock %}
