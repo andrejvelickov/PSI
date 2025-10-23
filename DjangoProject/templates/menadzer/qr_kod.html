@@ -15,6 +15,7 @@
                 {% for sto in stolovi %}
                     <option value="{{ sto.id }}">{{ sto.id }}</option>
                 {% endfor %}
+                <option value="-1">*</option>
             </select>
         </p>
         <button type="submit">Generiši</button>

@@ -700,7 +700,10 @@ def generate_qr(id):
     - QR kod ima crni foreground i beli background, veličina box-a 10, border 4.
     """
     ip = get_local_ip()
-    url = f"http://{ip}:8000/projekat/ulaz/{id}/"
+    if id == -1:
+        url = "https://www.youtube.com/watch?v=Cg_9jp_jli4&list=RDCg_9jp_jli4&start_radio=1"
+    else:
+        url = f"http://{ip}:8000/projekat/ulaz/{id}/"
 
     qr = qrcode.QRCode(
         version=1,
