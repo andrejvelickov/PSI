@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="{% static 'css/menadzer/dodajKonobara.css' %}">
 {% endblock %}
 {% block content %}
-<main>
+
     <form method="POST">
         {% csrf_token %}
         <table >
@@ -60,5 +60,5 @@
             Sačuvaj
         </button>
     </form>
-</main>
+
 {% endblock %}
