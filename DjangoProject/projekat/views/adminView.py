@@ -34,7 +34,8 @@ def zaposleni(request):
     """
     **Opis**
 
-    Prikazuje sve :model:`projekat.Zaposleni` koji su zaposleni u restoranu.
+    Prikazuje sve :model:`projekat.Zaposleni` koji su zaposleni u restoranu
+    i omogućava brisanje ili izmenu tipa zaposlenog putem AJAX-a.
 
     **Context**
 
@@ -45,8 +46,8 @@ def zaposleni(request):
 
     :template:`admin/zaposleni.html`
 
-    :param: request: HTML request
-    :return: response: HTML response
+    :param request: HTTP zahtev
+    :return: HTTP odgovor
     """
     if not request.user.is_authenticated:
         return redirect('prijava')
@@ -56,14 +57,30 @@ def zaposleni(request):
 
     if request.method == "POST":
         id = request.POST.get('id')
-        if id:
-            zaposleni = get_object_or_404(Zaposleni, id=id)
-            zaposleni.delete()
+        akcija = request.POST.get('akcija')
+        tip = request.POST.get('tip')
+
+        if not id:
+            return JsonResponse({'status': 'error', 'message': 'ID nije prosleđen.'}, status=400)
+
+        zap = get_object_or_404(Zaposleni, id=id)
+
+        if akcija == 'sacuvaj':
+            if tip in ['A', 'M', 'K'] and zap.tip != tip:
+                zap.tip = tip
+                zap.save()
+                return JsonResponse({'status': 'success', 'message': 'Tip zaposlenog uspešno promenjen.'})
+            else:
+                return JsonResponse({'status': 'nochange', 'message': 'Nema promena.'})
+
+        elif akcija == 'obrisi':
+            zap.delete()
             return redirect('zaposleni')
 
-    zaposleni = Zaposleni.objects.all()
+    svi_zaposleni = Zaposleni.objects.all()
     zaposleni_lista = []
-    for z in zaposleni:
+
+    for z in svi_zaposleni:
         ocena = '-'
         if z.tip == 'K':
             avg = Recenzija.objects.filter(konobar=z).aggregate(avg_ocena=Avg('ocena'))['avg_ocena']
@@ -82,6 +99,7 @@ def zaposleni(request):
         })
 
     return render(request, 'admin/zaposleni.html', {'zaposleni': zaposleni_lista})
+
 
 def dodaj_zaposlenog(request):
     """
@@ -218,20 +236,7 @@ def dodaj_artikal(request):
 def promeni_cenu(request):
     """
     **Opis**
-
-    Prikaz i  promena cene :model:`projekat.Artikal`.
-
-    **Context**
-
-    ``artikal``
-        Objekat :model:`projekat.Artikal` cija se cena menja.
-
-    **Template**
-
-    :template:`admin/promeni_cenu.html`
-
-    :param: request: HTML request
-    :return: response: HTML response
+    Prikaz i promena cene artikla (admin funkcionalnost).
     """
     if not request.user.is_authenticated:
         return redirect('prijava')
@@ -239,37 +244,22 @@ def promeni_cenu(request):
     if request.user.zap.tip != 'A':
         return redirect_by_role(request.user)
 
-    if request.method == 'POST' and 'nova_cena' in request.POST:
-        id = request.POST.get('id')
-        nova_cena = request.POST.get('nova_cena')
+    artikal_id = request.GET.get('id') or request.POST.get('id')
+    artikal = get_object_or_404(Artikal, id=artikal_id)
 
-        try:
-            artikal = Artikal.objects.get(id=id)
-        except Artikal.DoesNotExist:
-            return render(request, 'admin/artikli.html', {'error': 'Artikal nije pronađen.'})
+    if request.method == 'POST':
+        nova_cena = request.POST.get('nova_cena', '').strip()
 
-        if not nova_cena or nova_cena.strip() == "":
+        if not nova_cena:
             return render(request, 'admin/promeni_cenu.html', {
                 'artikal': artikal,
                 'error': 'Molimo unesite novu cenu.'
             })
-
-        artikal.cena = nova_cena
+        artikal.cena = int(nova_cena)
         artikal.save()
         return redirect('artikli')
 
-    elif request.method == 'POST':
-        id = request.POST.get('id')
-        try:
-            artikal = Artikal.objects.get(id=id)
-        except Artikal.DoesNotExist:
-            return redirect('artikli')
-        return render(request, 'admin/promeni_cenu.html', {'artikal': artikal})
-
-    else:
-        id = request.GET.get('id')
-        artikal = Artikal.objects.filter(id=id)
-        return render(request, 'admin/promeni_cenu.html', {'artikal': artikal})
+    return render(request, 'admin/promeni_cenu.html', {'artikal': artikal})
 
 
 def tipovi_artikala(request):

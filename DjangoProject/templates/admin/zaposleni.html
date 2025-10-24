@@ -5,6 +5,9 @@
 {% block styles %}
      <link rel="stylesheet" href="{% static 'css/admin/pregled.css' %}">
 {% endblock %}
+{% block scripts %}
+    <script defer src="{% static 'js/unapredi_zaposlenog.js' %}"></script>
+{% endblock %}
 {% block content %}
     <h1>Pregled zaposlenih</h1>
     <table>
@@ -35,6 +38,7 @@
                 <form method="post" style="display:inline;">
                     {% csrf_token %}
                     <input type="hidden" name="id" value="{{ z.id }}">
+                    <input type="hidden" name="akcija" value="obrisi">
                     <button type="submit" onclick="return confirm('Da li ste sigurni da želite da obrišete zaposlenog?')">
                         <img src="{% static 'images/trash.png' %}" width="32" height="32" id="trash">
                     </button>
