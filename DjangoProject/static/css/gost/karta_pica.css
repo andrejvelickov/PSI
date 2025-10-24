@@ -2,29 +2,24 @@
 
 
 table {
-    width: 100%;
+    min-width: 40%;
     border-collapse: collapse;
     text-align: center;
-    font-size: large;
 }
 
 th, td {
     padding: 16px 8px;
     vertical-align: middle;
+    border: 2px solid black;
 }
 
 th {
-    background-color: #eaeaea;
+    background-color: #B8860B;
+    color: white;
     font-weight: bold;
     font-size: x-large;
-    border-bottom: 3px solid #d5d500;
-    height: 56px;
 }
 
 td {
     font-size: large;
-}
-
-table tr:nth-child(odd) td {
-    background-color: #eaeaea;
 }

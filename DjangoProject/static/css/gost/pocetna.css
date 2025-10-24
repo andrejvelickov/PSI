@@ -14,7 +14,7 @@
 
 #sekcija {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     height: 20vh;
@@ -22,11 +22,17 @@
 }
 
 button {
-    padding: 16px 32px;
-    font-size: 1.2em;
+    padding: 10px 22px;
+    font-size: 1em;
     font-weight: bold;
-    background-color: #d5d500;
+    background-color: #B8860B;
     color: white;
-    border-radius: 6px;
+    border-radius: 4px;
     cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #A67C00;
+    transform: scale(1.05);
 }
