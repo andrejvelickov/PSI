@@ -1,0 +1,92 @@
+/* Andrej Veličkov 0569/2022 */
+
+h1 {
+    margin: 20px 0 20px 40px;
+}
+
+h2{
+    margin: 0 0 20px 40px;
+}
+
+form {
+    margin: 0 0 20px 40px;
+}
+
+form p,
+.input-polje,
+.input,
+form button {
+    margin-left: 0 !important;
+}
+
+form .add-button {
+    display: block;
+    margin-top: 10px;
+    margin-left: 0;
+}
+
+label{
+    font-size: x-large;
+}
+
+.add-button {
+    padding: 10px 22px;
+    width: 200px;
+    font-size: 1em;
+    font-weight: bold;
+    background-color: #00a300;
+    color: white;
+    border: 1px solid #000;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 20px 0 5px 40px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.add-button:hover {
+    background-color: #028d02;
+    transform: scale(1.05);
+}
+
+.input-polje {
+    margin: 10px 0 20px 40px;
+    width: 350px;
+    padding: 10px;
+    font-size: 1.1em;
+    border: 1px solid black;
+}
+
+.input {
+    margin: 20px 0 20px 40px;
+    font-size: 1.1em;
+}
+
+h1 {
+    margin: 20px 0 20px 40px;
+}
+
+
+
+
+form.forma {
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+    margin: 20px 0 20px 40px;
+}
+
+
+form.forma label {
+    font-weight: bold;
+}
+
+
+form.forma input,
+form.forma select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 200px;;
+}
+
+

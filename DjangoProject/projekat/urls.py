@@ -57,7 +57,7 @@ urlpatterns = [
     path('konobar/smene/', smene, name='smene'),
     path('konobar/stolovi/', stolovi, name='stolovi'),
     path('konobar/racun/<int:id>/', racun, name='racun'),
-    path('konobar/stavka/', stavka, name='stavka'),
+    path('konobar/stavka/<int:id>/', stavka, name='stavka'),
 
 
 

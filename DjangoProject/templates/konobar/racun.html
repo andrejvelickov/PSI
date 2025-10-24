@@ -4,35 +4,36 @@
 
 {% block title %} Račun {% endblock %}
 {% block styles %}
-    <link rel="stylesheet" href="{% static 'css/konobar/style.css' %}">
     <link rel="stylesheet" href="{% static 'css/konobar/racun.css' %}">
 {% endblock %}
 {% block content %}
 <h1>Pregled računa</h1>
-    {% if not stavke|length == 0 %}
+    {% if otvoren == 1 %}
     <h2>Konobar: {{ konobar }}</h2>
     <h2>Broj stola: {{ sto }}</h2>
     {% endif %}
     
-    {% if stavke|length == 0 %}
+ 
+    {% if otvoren == 0 %}
         <br>
         <h2>Dati sto trenutno nema otvoren račun.</h2>
-        <h2>Možete otvoriti račun dodavanjem nove stavke na račun klikom na "Nova stavka".</h2>
         <br>
-        <a href="{% url 'stavka' %}">
-        <button type="button" class="add-button">
-            Nova stavka
-        </button>
+        <form method="post" style="display:inline;">
+        {% csrf_token %}
+        <a href="{% url 'racun' sto %}">
+            <button type="submit" class="add-button" name="action" value="open">
+                Otvori račun
+            </button>
         </a>
-        
-    {% else %}
+        </form>
+    {% elif otvoren == 1 %}
         <table>
             <th>Artikal</th>
             <th>Količina</th>
             <th>Jedinična cena</th>
             <th>Cena</th>
             <th></th>
-
+        {% if not stavke|length == 0 %}
         {% for s in stavke %}
         <tr>
             <td class="td1">{{ s.naziv }}</td>
@@ -60,10 +61,11 @@
             </td>
         </tr>
         {% endfor %}
+        {% endif %}    
         </table>
         <div>
-        <a href="{% url 'stavka' %}">
-            <button type="button" class="add-button">
+        <a href="{% url 'stavka' sto %}">
+            <button type="button" class="add-button" id="ns">
                 Nova stavka
             </button>
         </a>

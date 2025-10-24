@@ -15,15 +15,10 @@ form {
 form p,
 .input-polje,
 .input,
-form button {
-    margin-left: 0 !important;
+form button:not(.add-button) {
+    margin-left: 0
 }
 
-form .add-button {
-    display: block;
-    margin-top: 10px;
-    margin-left: 0;
-}
 
 th {
     background-color: #00a300;
@@ -74,7 +69,6 @@ table td form {
     height: 100%;
 }
 
-
 .add-button {
     padding: 10px 22px;
     font-size: 1em;
@@ -84,14 +78,16 @@ table td form {
     border: 1px solid #000;
     border-radius: 4px;
     cursor: pointer;
-    margin: 20px 0 5px 40px;
+    margin: 20px 0 5px 0px;
     transition: background 0.2s, transform 0.2s;
 }
+
 
 .add-button:hover {
     background-color: #028d02;
     transform: scale(1.05);
 }
+
 
 .input-polje {
     margin: 10px 0 20px 40px;
@@ -104,4 +100,8 @@ table td form {
 .input {
     margin: 20px 0 20px 40px;
     font-size: 1.1em;
+}
+
+#ns{
+    margin: 20px 0 5px 40px;
 }

@@ -8,6 +8,8 @@ from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 import json
 
+from django.utils import timezone
+
 from projekat.models import Recenzija, Smena, Polje, Sto, Stavka, Artikal, Racun
 from projekat.views.adminView import artikli
 from projekat.views.utils import redirect_by_role
@@ -177,11 +179,15 @@ def racun(request, id):
         action = request.POST.get("action")
 
         if action == "close":
-            racun = Racun.objects.filter(sto = id).first()
+            racun = Racun.objects.filter(sto = id, status = "O").first()
             racunId = racun.id
             Racun.objects.filter(id = racunId).update(status = "Z")
             return redirect('racun', id)
 
+        if action == "open":
+            objektSto = Sto.objects.get(id=id)
+            racun = Racun.objects.create(konobar=request.user.zap, sto=objektSto, status="O", datum_otvaranja=timezone.now().date())
+            return redirect('racun', id)
 
         taStavka = get_object_or_404(Stavka, id=id1)
 
@@ -211,30 +217,67 @@ def racun(request, id):
             Stavka.objects.filter(id=id1).update(cena=(kolicinaStavka - 1) * cenaArtikal)
             Artikal.objects.filter(id=taStavka.artikal.id).update(kolicina_na_stanju=F("kolicina_na_stanju") + 1)
 
-
         return redirect('racun', id)
+
 
     racunId = Racun.objects.filter(sto=id, status='O').first()
     if racunId is None:
+        otvoren = 0
         stavke_list = []
-        return render(request, "konobar/racun.html", {"stavke": stavke_list})
+        return render(request, "konobar/racun.html", {"stavke": stavke_list, "sto": id, "otvoren": otvoren})
 
+    otvoren = 1
     stavke = Stavka.objects.filter(racun=racunId.id)
     stavke_list = []
 
     for s in stavke:
+        cena = s.kolicina * s.artikal.cena
 
         stavke_list.append({
             'id': s.id,
             'naziv': s.artikal.naziv,
             'kolicina': s.kolicina,
             'jcena': s.artikal.cena,
-            'cena': s.cena,
+            'cena': cena,
             'preostala_kolicina': s.artikal.kolicina_na_stanju
         })
 
 
-    return render(request, "konobar/racun.html", {"stavke": stavke_list, "konobar" : request.user.username, "sto" : id})
+    return render(request, "konobar/racun.html", {"stavke": stavke_list, "konobar" : request.user.username, "sto" : id, "otvoren" : otvoren})
 
-def stavka(request):
-    return render(request)
+def stavka(request, id):
+
+    if not request.user.is_authenticated:
+        return redirect('prijava')
+
+    if request.user.zap.tip != 'K':
+        return redirect_by_role(request.user)
+
+    if request.method == "POST":
+        racun = Racun.objects.filter(sto=id, status = "O").first()
+
+        nazivArtikla = request.POST.get("nazivArtikla")
+        kolicinaArt = request.POST.get("kolicinaArtikla")
+        kolicinaArtikla = int(kolicinaArt)
+        artikal = Artikal.objects.filter(naziv=nazivArtikla).first()
+        dostupnaKolicina = artikal.kolicina_na_stanju
+
+        if kolicinaArtikla > dostupnaKolicina:
+
+            nedovoljno = "1"
+            artikli = Artikal.objects.filter(kolicina_na_stanju__gt=0)
+            return render(request, "konobar/stavka.html", {"artikli": artikli, "nedovoljno": nedovoljno, "dostupno": dostupnaKolicina})
+
+        stavkaRacuna = Stavka.objects.filter(racun=racun.id, artikal=artikal.id).first()
+
+        if not stavkaRacuna is None:
+            stavkaRacuna.kolicina = F('kolicina') + kolicinaArtikla
+            stavkaRacuna.save()
+            return redirect('racun', id)
+
+        Stavka.objects.create(racun=racun, artikal=artikal, kolicina=kolicinaArtikla, cena=0)
+        return redirect('racun', id)
+
+    artikli = Artikal.objects.filter(kolicina_na_stanju__gt=0)
+    nedovoljno = "0"
+    return render(request, "konobar/stavka.html", {"artikli": artikli, "nedovoljno": nedovoljno})
