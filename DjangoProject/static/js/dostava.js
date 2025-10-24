@@ -28,7 +28,7 @@ function updateStatus(id, newStatus) {
             if (newStatus !== "U TOKU" && row) {
                 row.remove();
 
-                // 🔍 Proveri da li su svi redovi uklonjeni
+
                 const tbody = document.querySelector("table tbody");
                 if (tbody && tbody.children.length === 0) {
                     const emptyRow = document.createElement("tr");

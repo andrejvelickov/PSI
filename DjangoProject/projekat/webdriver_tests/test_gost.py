@@ -1,6 +1,5 @@
 # Lazar Stanivukovic 0590/2022
 import time
-
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
@@ -79,7 +78,6 @@ class WebdriverTestGost(StaticLiveServerTestCase):
         self.browser.get(f"{self.live_server_url}/projekat/ulaz/{self.sto.id}/")
         self.browser.get(f"{self.live_server_url}/projekat/gost/oceni_nas/")
 
-        # Wait for stars to appear
         star = WebDriverWait(self.browser, 5).until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "#stars .star[data-value='5']"))
         )
@@ -95,6 +93,5 @@ class WebdriverTestGost(StaticLiveServerTestCase):
         )
         self.assertIn("/projekat/gost/", self.browser.current_url)
 
-        # Check that a Recenzija object was created
         time.sleep(1)
         self.assertTrue(Recenzija.objects.filter(racun=self.racun, konobar=self.konobar).exists())

@@ -1,11 +1,11 @@
 /* Lazar Stanivukovic 0590/2022 */
 
-/* Naslov */
+
 h1 {
     margin: 20px 0 20px 40px;
 }
 
-/* Tabela */
+
 table {
     border-collapse: collapse;
     width: auto;
@@ -33,14 +33,14 @@ table tr:first-child td {
     color: white;
 }
 
-/* Prvi stupac (vremenske smene) */
+
 table tr td:first-child {
     font-weight: bold;
     background-color: #B8860B;
     color: white;
 }
 
-/* Dugme za kreiranje novog rasporeda */
+
 button.novi-raspored {
     padding: 10px 22px;
     font-size: 1em;

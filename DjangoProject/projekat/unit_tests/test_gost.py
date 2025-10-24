@@ -8,7 +8,6 @@ from projekat.models import *
 class UnitTestGost(TestCase):
 
     def setUp(self):
-        # 1️⃣ Create User
         self.user = User.objects.create_user(
             username='konobar1',
             password='123',
@@ -17,28 +16,24 @@ class UnitTestGost(TestCase):
             email='marko@example.com'
         )
 
-        # 2️⃣ Create Zaposleni (tip = 'K' -> konobar)
         self.zaposleni = Zaposleni.objects.create(
             user=self.user,
             tip='K'
         )
 
-        # 3️⃣ Create Polje
         self.polje = Polje.objects.create(
             x=1,
             y=2
         )
 
-        # 4️⃣ Create Sto
         self.sto = Sto.objects.create(
             polje=self.polje
         )
 
-        # 5️⃣ Create Racun
         self.racun = Racun.objects.create(
             konobar=self.zaposleni,
             sto=self.sto,
-            status='O'  # O = otvoren
+            status='O'
         )
 
         self.tip = TipArtikla.objects.create(
@@ -99,7 +94,6 @@ class UnitTestGost(TestCase):
 
     def test_racun_gost_view(self):
         """Test racun_gost view returns konobar, stavke, ukupno."""
-        # Create a few Stavka (items on the bill)
         response = self.client.get(reverse('racun_gost', args=[self.sto.id]))
 
         self.assertEqual(response.status_code, 200)
@@ -113,7 +107,6 @@ class UnitTestGost(TestCase):
         url = reverse('oceni_nas')
         response = self.client.post(url, {'ocena': 4.5})
 
-        # Should redirect to pocetna
         self.assertRedirects(response, reverse('pocetna'))
 
         recenzija = Recenzija.objects.first()
@@ -122,7 +115,6 @@ class UnitTestGost(TestCase):
         self.assertEqual(recenzija.racun, self.racun)
         self.assertEqual(recenzija.konobar, self.zaposleni)
 
-        # Second POST should update existing recenzija
         self.client.post(url, {'ocena': 3.0})
         recenzija.refresh_from_db()
         self.assertEqual(recenzija.ocena, 3.0)

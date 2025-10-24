@@ -1,11 +1,11 @@
 /* Lazar Stanivukovic 0590/2022 */
 
-/* Naslov */
+
 h1 {
     margin: 20px 0 20px 40px;
 }
 
-/* Tabela */
+
 table {
     border-collapse: collapse;
     width: auto;
@@ -34,14 +34,14 @@ table tr:first-child td {
     padding: 8px 12px;
 }
 
-/* Prvi stupac (vremenske smene) */
+
 table tr td:first-child {
     font-weight: bold;
     background-color: #B8860B;
     color: white;
 }
 
-/* Dugmad "+" za dodavanje konobara */
+
 button.add-worker {
     padding: 5px 10px;
     font-size: 1em;
@@ -58,7 +58,7 @@ button.add-worker:hover {
     transform: scale(1.05);
 }
 
-/* Dugme "Sačuvaj" */
+
 button.save-schedule {
     padding: 10px 22px;
     font-size: 1em;

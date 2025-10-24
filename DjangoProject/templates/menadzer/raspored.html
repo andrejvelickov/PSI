@@ -11,7 +11,6 @@
     <h1>Raspored za trenutnu nedelju</h1>
 
     <table>
-        <!-- Table header: empty first cell + dates -->
         <tr>
             <td></td>
             {% for day in week_dates %}
@@ -19,7 +18,6 @@
             {% endfor %}
         </tr>
 
-        <!-- First shift 08:00 - 16:00 -->
         <tr>
             <td>08:00h<br>-<br>16:00h</td>
             {% for workers in firstShift %}
@@ -30,8 +28,6 @@
                 </td>
             {% endfor %}
         </tr>
-
-        <!-- Second shift 16:00 - 00:00 -->
         <tr>
             <td>16:00h<br>-<br>00:00h</td>
             {% for workers in secondShift %}

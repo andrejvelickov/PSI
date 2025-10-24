@@ -1,6 +1,6 @@
 /* Lazar Stanivukovic 0590/2022 */
 
-/* Tabela */
+
 table {
     border-collapse: collapse;
     width: auto;
@@ -18,7 +18,7 @@ table tr td:first-child {
     font-weight: bold;
 }
 
-/* Dropdown za dodavanje konobara */
+
 select#worker {
     padding: 6px;
     font-size: 1em;
@@ -26,7 +26,7 @@ select#worker {
     margin-top: 10px;
 }
 
-/* Dugme Sačuvaj */
+
 button[type="submit"] {
     padding: 10px 22px;
     font-size: 1em;
@@ -44,7 +44,7 @@ button[type="submit"]:hover {
     transform: scale(1.05);
 }
 
-/* Labela pored dropdown-a */
+
 p label {
     margin-left: 40px;
 }

@@ -10,7 +10,6 @@
     <form method="POST">
         {% csrf_token %}
         <table >
-            <!-- First row: Date -->
             <tr >
                 <td >Datum</td>
                 <td >
@@ -18,7 +17,6 @@
                 </td>
             </tr>
 
-            <!-- Second row: Shift -->
             <tr >
                 <td >Smena</td>
                 <td >
@@ -29,8 +27,6 @@
                     {% endif %}
                 </td>
             </tr>
-
-            <!-- Third row: Assigned workers -->
             <tr>
                 <td >Upošljeni<br>konobari</td>
                 <td >
@@ -42,8 +38,6 @@
                 </td>
             </tr>
         </table>
-
-        <!-- Dropdown to add new worker -->
         <p>
             <label for="worker"><strong>Dodaj konobara:</strong></label><br>
             <select name="worker" id="worker" required >

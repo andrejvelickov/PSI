@@ -1,11 +1,11 @@
 /* Lazar Stanivukovic 0590/2022 */
 
-/* Naslov */
+
 h1 {
     margin: 20px 0 20px 40px;
 }
 
-/* Tabela */
+
 table {
     border-collapse: collapse;
     width: auto;
@@ -23,14 +23,13 @@ table td {
     white-space: nowrap;
 }
 
-/* Zaglavlje tabele */
 table thead tr {
     background-color: #B8860B;
     color: white;
     font-weight: bold;
 }
 
-/* Dropdown za status — sada izgleda isto kao u rezervacijama */
+
 table select {
     padding: 8px 10px;
     font-size: 1em;
@@ -40,7 +39,7 @@ table select {
     cursor: pointer;
 }
 
-/* Dugme za novu dostavu */
+
 button.napravi-dostavu {
     padding: 10px 22px;
     font-size: 1em;

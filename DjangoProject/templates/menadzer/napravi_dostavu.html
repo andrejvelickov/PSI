@@ -16,8 +16,6 @@
 
     <form method="POST" class="nova-dostava-form">
         {% csrf_token %}
-
-        <!-- Artikal selection -->
         <label for="artikal">Artikal:</label>
         <select name="artikal" id="artikal" required>
             <option value="" disabled selected>-- Izaberite artikal --</option>
@@ -26,11 +24,9 @@
             {% endfor %}
         </select>
 
-        <!-- Količina -->
         <label for="kolicina">Količina:</label>
         <input type="number" name="kolicina" id="kolicina" min="1" required>
 
-        <!-- Submit button -->
         <button type="submit">Sačuvaj</button>
     </form>
 

@@ -71,10 +71,10 @@ main {
     flex-grow: 1;
     padding: 30px 30px 30px 30px;
     background-image: url("../../images/pozadina.jpeg");
-    background-size: cover;     /* fills the area */
-    background-position: center; /* centers nicely */
+    background-size: cover;
+    background-position: center;
     background-repeat: no-repeat;
-    overflow: hidden; /* ensures the frame stays inside bounds */
+    overflow: hidden;
 }
 
 main::after {
@@ -85,5 +85,5 @@ main::after {
     right: 10px;
     bottom: 10px;
     border: 2px solid black;
-    pointer-events: none; /* prevents blocking clicks */
+    pointer-events: none;
 }

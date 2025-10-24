@@ -11,7 +11,6 @@ from django.shortcuts import render, redirect
 from projekat.models import Artikal, TipArtikla, Stavka, Sto, Dostava, Rezervacija, Smena, Zaposleni, Racun
 from projekat.views.utils import redirect_by_role
 
-
 def menadzer(request):
     """
     **Opis**
@@ -30,7 +29,6 @@ def menadzer(request):
     if request.user.zap.tip != 'M':
         return redirect_by_role(request.user)
     return render(request, 'menadzer/profil.html')
-
 
 def dostave(request):
     """
@@ -51,14 +49,11 @@ def dostave(request):
     :param: request: HTML request
     :return: response: HTML response ili redirect ako nije menadžer
     """
-
-    # Autorizacija
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
         return redirect_by_role(request.user)
 
-    # Ako je POST (AJAX zahtev za promenu statusa)
     if request.method == "POST" and request.headers.get("X-Requested-With") == "XMLHttpRequest":
         try:
             data = json.loads(request.body)
@@ -69,7 +64,6 @@ def dostave(request):
             d.status = new_status
             d.save()
 
-            # Ako je dostava realizovana, uvećaj količinu artikla
             if new_status == "REALIZOVANA":
                 artikal = d.artikal
                 artikal.kolicina_na_stanju += d.kolicina
@@ -81,7 +75,6 @@ def dostave(request):
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=500)
 
-    # GET zahtev - prikaz aktivnih dostava
     aktivne_dostave = Dostava.objects.filter(status="U TOKU")
 
     return render(request, 'menadzer/dostava.html', {
@@ -98,7 +91,7 @@ def dodaj_dostavu(request):
     ``artikli``
         Lista svih :model:`projekat.Artikal`.
     ``error``
-        Poruka o grešci ako izabrani artikal ne postoji.
+        Poruka o grešci ako izabrani :model:`projekat.Artikal` ne postoji.
 
     **Template**
 
@@ -107,7 +100,6 @@ def dodaj_dostavu(request):
     :param: request: HTML request
     :return: response: HTML response ili redirect na stranicu dostava nakon kreiranja
     """
-    # da se implementira dugme napravi novu dostavu
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'M':
@@ -117,8 +109,6 @@ def dodaj_dostavu(request):
         artikal_id = request.POST.get('artikal')
         kolicina = request.POST.get('kolicina')
 
-
-        # Find the selected article
         try:
             artikal = Artikal.objects.get(id=artikal_id)
         except Artikal.DoesNotExist:
@@ -127,18 +117,13 @@ def dodaj_dostavu(request):
                 'error': 'Izabrani artikal ne postoji.'
             })
 
-        # Create a new Dostava
         Dostava.objects.create(
             artikal=artikal,
             kolicina=kolicina,
-
             status="U TOKU"
         )
-
-        # Redirect back to the deliveries page
         return redirect('dostave')
 
-        # GET request → show empty form
     artikli = Artikal.objects.all()
     return render(request, 'menadzer/napravi_dostavu.html', {'artikli': artikli})
 
@@ -175,9 +160,6 @@ def rezervacije(request):
             pass
         return redirect('rezervacije')
 
-
-
-    # --- Regular GET request ---
     aktivne_rezervacije = Rezervacija.objects.filter(status="U TOKU")
 
     return render(request, 'menadzer/rezervacija.html', {
@@ -213,7 +195,6 @@ def dodaj_rezervaciju(request):
         sto_id = request.POST.get('sto')
         datum_vreme = request.POST.get('datum_vreme')
         ime = request.POST.get('ime')
-
         try:
             sto = Sto.objects.get(id=sto_id)
         except Sto.DoesNotExist:
@@ -223,13 +204,9 @@ def dodaj_rezervaciju(request):
                 'now': timezone.now(),
             })
 
-        # Convert to datetime object (timezone-aware)
         try:
             naive_datetime = datetime.fromisoformat(datum_vreme)
             rezervacija_vreme = timezone.make_aware(naive_datetime)
-            # rezervacija_vreme = timezone.make_aware(
-            #     timezone.datetime.fromisoformat(datum_vreme)
-            # )
         except Exception:
             return render(request, 'menadzer/napravi_rezervaciju.html', {
                 'stolovi': Sto.objects.all(),
@@ -237,7 +214,6 @@ def dodaj_rezervaciju(request):
                 'now': timezone.now(),
             })
 
-        # Check for overlapping reservations within ±3 hours for the same table
         start_window = rezervacija_vreme - timedelta(hours=3)
         end_window = rezervacija_vreme + timedelta(hours=3)
 
@@ -255,7 +231,6 @@ def dodaj_rezervaciju(request):
                 'now': timezone.now(),
             })
 
-        # Create reservation if all checks pass
         Rezervacija.objects.create(
             sto=sto,
             datum_vreme=rezervacija_vreme,
@@ -274,16 +249,16 @@ def raspored_po_smenama(request):
     """
     **Opis**
 
-    Prikazuje raspored :model:`projekat.Smena` za trenutnu nedelju. Svaki dan prikazuje :model:`projekat.Zaposleni` po smenama.
+    Prikazuje raspored :model:`projekat.Smena` za trenutnu nedelju. Svaki dan prikazuje :model:`projekat.Zaposleni` po :model:`projekat.Smena`.
 
     **Context**
 
     ``week_dates``
         Lista datuma za trenutnu nedelju (ponedeljak → nedelja).
     ``firstShift``
-        Lista lista konobara u prvoj smeni (08:00-16:00) po danima.
+        Lista lista :model:`projekat.Zaposleni` u prvoj :model:`projekat.Smena` (08:00-16:00) po danima.
     ``secondShift``
-        Lista lista konobara u drugoj smeni (16:00-00:00) po danima.
+        Lista lista :model:`projekat.Zaposleni` u drugoj :model:`projekat.Smena` (16:00-00:00) po danima.
 
     **Template**
 
@@ -296,16 +271,13 @@ def raspored_po_smenama(request):
         return redirect('prijava')
     if request.user.zap.tip != 'M':
         return redirect_by_role(request.user)
-
     today = date.today()
     monday = today - timedelta(days=today.weekday())
     week_dates = [monday + timedelta(days=i) for i in range(7)]
-
     smene = Smena.objects.filter(datum__in=week_dates)
 
-    # Store multiple workers per day/shift as lists
-    firstShiftDict = {day: [] for day in week_dates}  # 08:00 - 16:00
-    secondShiftDict = {day: [] for day in week_dates}  # 16:00 - 00:00
+    firstShiftDict = {day: [] for day in week_dates}
+    secondShiftDict = {day: [] for day in week_dates}
 
     for s in smene:
         name = s.konobar.user.get_full_name()
@@ -314,7 +286,6 @@ def raspored_po_smenama(request):
         elif s.broj_smene == 2:
             secondShiftDict[s.datum].append(name)
 
-    # Keep them as lists (don’t join)
     firstShift = [firstShiftDict[day] for day in week_dates]
     secondShift = [secondShiftDict[day] for day in week_dates]
 
@@ -329,22 +300,22 @@ def dodaj_raspored_po_smenama(request):
     **Opis**
 
     Prikazuje formu za kreiranje rasporeda :model:`projekat.Smena` za sledeću nedelju.
-    Omogućava pregled postojećih :model:`projekat.Zaposleni` po smenama i dodavanje novih.
+    Omogućava pregled postojećih :model:`projekat.Zaposleni` po :model:`projekat.Smena` i dodavanje novih.
 
     **Context**
 
     ``shifts``
-        Lista stringova naziva smena.
+        Lista stringova naziva :model:`projekat.Smena`.
     ``week_dates``
         Lista datuma sledeće nedelje (ponedeljak → nedelja).
     ``firstShift``
-        Lista lista konobara u prvoj smeni (08:00-16:00) po danima.
+        Lista lista :model:`projekat.Zaposleni` u prvoj :model:`projekat.Smena` (08:00-16:00) po danima.
     ``secondShift``
-        Lista lista konobara u drugoj smeni (16:00-00:00) po danima.
+        Lista lista :model:`projekat.Zaposleni` u drugoj :model:`projekat.Smena` (16:00-00:00) po danima.
     ``week_data_first``
-        Lista tuple (datum, lista konobara prve smene) za lakše iteriranje u template-u.
+        Lista tuple (datum, lista :model:`projekat.Zaposleni` prve :model:`projekat.Smena`) za lakše iteriranje u template-u.
     ``week_data_second``
-        Lista tuple (datum, lista konobara druge smene) za template.
+        Lista tuple (datum, lista :model:`projekat.Zaposleni` druge :model:`projekat.Smena`) za template.
 
     **Template**
 
@@ -359,16 +330,11 @@ def dodaj_raspored_po_smenama(request):
         return redirect_by_role(request.user)
 
     shifts = ["08:00h - 16:00h", "16:00h - 00:00h"]
-
-    # Next week dates (Monday → Sunday)
     today = date.today()
     next_monday = today + timedelta(days=(7 - today.weekday()))
     week_dates = [next_monday + timedelta(days=i) for i in range(7)]
-
-    # Fetch existing shifts for next week
     smene = Smena.objects.filter(datum__in=week_dates)
 
-    # Store multiple workers per day/shift as lists
     firstShiftDict = {day: [] for day in week_dates}  # 08:00 - 16:00
     secondShiftDict = {day: [] for day in week_dates}  # 16:00 - 00:00
 
@@ -379,10 +345,9 @@ def dodaj_raspored_po_smenama(request):
         elif s.broj_smene == 2:
             secondShiftDict[s.datum].append(name)
 
-    # Convert dicts to ordered lists matching week_dates
     firstShift = [firstShiftDict[day] for day in week_dates]
     secondShift = [secondShiftDict[day] for day in week_dates]
-    # Add zipped lists for easier template looping
+
     week_data_first = list(zip(week_dates, firstShift))
     week_data_second = list(zip(week_dates, secondShift))
     return render(request, 'menadzer/napravi_raspored.html', {
@@ -403,13 +368,13 @@ def dodaj_konobara(request):
     **Context**
 
     ``date``
-        Datum smene.
+        Datum :model:`projekat.Smena`.
     ``shift``
-        Broj smene (1 ili 2).
+        Broj :model:`projekat.Smena` (1 ili 2).
     ``assigned_konobari``
-        Lista konobara koji su već dodeljeni toj smeni.
+        Lista :model:`projekat.Zaposleni` koji su već dodeljeni toj :model:`projekat.Smena`.
     ``available_konobari``
-        Lista konobara koji nisu dodeljeni toj smeni.
+        Lista :model:`projekat.Zaposleni` koji nisu dodeljeni toj :model:`projekat.Smena`.
 
     **Template**
 
@@ -423,43 +388,30 @@ def dodaj_konobara(request):
     if request.user.zap.tip != 'M':
         return redirect_by_role(request.user)
 
-    date_str = request.GET.get('date')  # 'YYYY-MM-DD'
-    shift = request.GET.get('shift')  # '1' or '2'
-
-    # Convert date string to date object
+    date_str = request.GET.get('date')
+    shift = request.GET.get('shift')
     datum = date.fromisoformat(date_str)
-
-    # Fetch all konobari
     all_konobari = Zaposleni.objects.filter(tip='K')
 
-    # Fetch workers already assigned for this date and shift
     assigned_workers_ids = Smena.objects.filter(datum=datum, broj_smene=int(shift)).values_list('konobar', flat=True)
     assigned_konobari = all_konobari.filter(id__in=assigned_workers_ids)
 
-    # Workers not assigned yet
     available_konobari = all_konobari.exclude(id__in=assigned_workers_ids)
 
     if request.method == "POST":
         selected_worker_id = request.POST.get('worker')
         if selected_worker_id:
             worker_obj = Zaposleni.objects.get(id=selected_worker_id)
-            # Create new Smena entry
             Smena.objects.create(konobar=worker_obj, datum=datum, broj_smene=int(shift))
 
-        # After saving, redirect to napravi_raspored page
         shifts = ["08:00h - 16:00h", "16:00h - 00:00h"]
-
-        # Next week dates (Monday → Sunday)
         today = date.today()
         next_monday = today + timedelta(days=(7 - today.weekday()))
         week_dates = [next_monday + timedelta(days=i) for i in range(7)]
-
-        # Fetch existing shifts for next week
         smene = Smena.objects.filter(datum__in=week_dates)
 
-        # Store multiple workers per day/shift as lists
-        firstShiftDict = {day: [] for day in week_dates}  # 08:00 - 16:00
-        secondShiftDict = {day: [] for day in week_dates}  # 16:00 - 00:00
+        firstShiftDict = {day: [] for day in week_dates}
+        secondShiftDict = {day: [] for day in week_dates}
 
         for s in smene:
             name = s.konobar.user.get_full_name()
@@ -468,11 +420,8 @@ def dodaj_konobara(request):
             elif s.broj_smene == 2:
                 secondShiftDict[s.datum].append(name)
 
-        # Convert dicts to ordered lists matching week_dates
         firstShift = [firstShiftDict[day] for day in week_dates]
         secondShift = [secondShiftDict[day] for day in week_dates]
-
-        # Add zipped lists for easier template looping
         week_data_first = list(zip(week_dates, firstShift))
         week_data_second = list(zip(week_dates, secondShift))
 
@@ -557,21 +506,21 @@ def napravi_statistiku(request):
     **Context**
 
         ``statistika``
-            Dictionary gde je ključ naziv artikla, a vrednost ukupna suma prodaje tog artikla
+            Dictionary gde je ključ naziv :model:`projekat.Artikal`, a vrednost ukupna suma prodaje tog :model:`projekat.Artikal`
             u zadatom periodu. Primer: {'Mleko': 1200, 'Hleb': 800}
 
         ``tip``
-            String koji predstavlja naziv tipa artikla ili naziv konkretnog artikla po kojem je filtrirano.
+            String koji predstavlja naziv :model:`projekat.TipArtikla` ili naziv konkretnog :model:`projekat.Artikal` po kojem je filtrirano.
 
         ``interval``
             Broj dana za koji je generisana statistika.
 
         ``ukupno``
-            Ukupna suma svih stavki u filtriranom skupu (suma po svim artiklima).
+            Ukupna suma svih :model:`projekat.Stavka` u filtriranom skupu (suma po svim :model:`projekat.Artikal`).
 
         ``prikaz_ukupno``
             Boolean koji označava da li treba prikazati red sa ukupnom sumom u šablonu
-            (True ako je filtrirano po tipu, False ako je filtrirano po konkretnom artiklu).
+            (True ako je filtrirano po :model:`projekat.TipArtikla`, False ako je filtrirano po konkretnom :model:`projekat.Artikal`).
 
     **Template**
 
@@ -586,7 +535,7 @@ def napravi_statistiku(request):
         return redirect_by_role(request.user)
 
     if request.method == 'POST':
-        izbor = request.POST.get('tip_artikla')  # npr. "tip_3" ili "artikal_5"
+        izbor = request.POST.get('tip_artikla')
         interval_str = request.POST.get('vremenski_interval', '')
 
         if not izbor or not interval_str:
@@ -594,20 +543,16 @@ def napravi_statistiku(request):
 
         interval_dana = int(interval_str)
         pocetak = timezone.now().date() - timedelta(days=interval_dana)
-
-        # 1. Nadji sve zatvorene racune u periodu
         racuni = Racun.objects.filter(
             status='Z',
             datum_otvaranja__gte=pocetak,
             datum_otvaranja__lte=timezone.now().date()
         )
 
-        # 2. Nadji sve stavke koje pripadaju tim racunima
         stavke = Stavka.objects.filter(racun__in=racuni)
-
         naziv_filtera = None
         prikaz_ukupno = False
-        # 3. Filtriranje stavki po tipu ili konkretnom artiklu
+
         if izbor.startswith('tip_'):
             tip_id = int(izbor.split('_')[1])
             stavke = stavke.filter(artikal__tip_artikla_id=tip_id)
@@ -620,7 +565,6 @@ def napravi_statistiku(request):
             naziv_filtera = Artikal.objects.get(id=artikal_id).naziv
             prikaz_ukupno = False
 
-        # 4. Napravi dict {naziv_artikla: ukupna_suma}
         statistika = {}
         ukupno = 0
         for s in stavke:
@@ -628,7 +572,6 @@ def napravi_statistiku(request):
             statistika[naziv] = statistika.get(naziv, 0) + s.cena
             ukupno+=s.cena
 
-        # 5. Renderuj HTML kao u tvom šablonu
         return render(request, 'menadzer/statistika_rezultat.html', {
             'statistika': statistika,
             'tip': naziv_filtera,

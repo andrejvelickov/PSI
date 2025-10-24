@@ -10,18 +10,14 @@ class UnitTestPrijava(TestCase):
     def setUp(self):
         self.client = Client()
         self.user = User.objects.create_user(username='testuser', password='123', email='test@example.com')
-        # Assign Zaposleni with tip 'K' for redirect_by_role
         self.konobar = Zaposleni.objects.create(user=self.user, tip='K')
 
-    # ---------- prijava ----------
     def test_prijava_success(self):
         """POST with correct credentials redirects according to role"""
         response = self.client.post(reverse('prijava'), {'username': 'testuser', 'password': '123'})
-        # redirect_by_role for 'K' should redirect to 'konobar'
         self.assertEqual(response.status_code, 302)
         self.assertEqual(response.url, reverse('konobar'))
 
-    # ---------- odjava ----------
     def test_odjava_success(self):
         """Authenticated user logs out successfully"""
         self.client.login(username='testuser', password='123')
@@ -30,8 +26,7 @@ class UnitTestPrijava(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertEqual(response.url, reverse('prijava'))
 
-    # ---------- restauracija ----------
-    @patch('projekat.views.prijavaView.reset_password')  # prevents sending real email
+    @patch('projekat.views.prijavaView.reset_password')
     def test_restauracija_success(self, mock_reset):
         """POST with existing email triggers password reset"""
         mock_reset.return_value = None

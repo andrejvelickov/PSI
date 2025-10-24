@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const errorMsg = document.getElementById('error_message');
 
     form.addEventListener('submit', function (event) {
-        errorMsg.style.display = 'none'; // reset message
+        errorMsg.style.display = 'none';
         errorMsg.textContent = '';
 
         const now = new Date();

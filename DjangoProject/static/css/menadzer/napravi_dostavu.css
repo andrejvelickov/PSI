@@ -1,17 +1,16 @@
 /* Lazar Stanivukovic 0590/2022 */
 
-/* Naslov */
+
 h1 {
     margin: 20px 0 20px 40px;
 }
 
-/* Poruka o grešci */
+
 .error-message {
     color: red;
     font-weight: bold;
 }
 
-/* Forma */
 form.nova-dostava-form {
     display: flex;
     flex-direction: column;
@@ -20,12 +19,12 @@ form.nova-dostava-form {
     margin: 20px 0 20px 40px;
 }
 
-/* Labeli */
+
 form.nova-dostava-form label {
     font-weight: bold;
 }
 
-/* Input i select polja */
+
 form.nova-dostava-form input,
 form.nova-dostava-form select {
     padding: 8px;
@@ -33,7 +32,6 @@ form.nova-dostava-form select {
     border-radius: 4px;
 }
 
-/* Dugme */
 form.nova-dostava-form button {
     padding: 10px 22px;
     font-size: 1em;
