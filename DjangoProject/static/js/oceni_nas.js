@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             stars.forEach((s, i) => {
                 s.innerHTML = i < val ? '★' : '☆';
-                s.style.color = i < val ? '#d5d500' : '#000';
+                s.style.color = i < val ? '#B8860B' : '#000';
             });
         });
     });

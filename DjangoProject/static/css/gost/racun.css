@@ -2,34 +2,42 @@
 
 
 #konobar {
-    margin-bottom: 30px;
+    margin-bottom: 40px;
     font-size: 2em;
     font-weight: bold;
 }
 
-table tr:last-child td {
-    border-bottom: 3px solid #d5d500;
-}
-
 #sekcija {
     display: flex;
-    justify-content:space-between;
-    align-items: center;
+    justify-content: space-between;
+    align-items: baseline;
     margin-top: 30px;
     font-size: 1.5em;
+    width: fit-content;
+    min-width: 40%;
+    margin-left: auto;
+    margin-right: auto;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 #iznos {
-    text-align: right;
     font-weight: bold;
+    text-decoration: underline;
 }
 
 button {
-    padding: 16px 24px;
+    padding: 10px 22px;
     font-size: 1em;
     font-weight: bold;
-    background-color: #d5d500;
+    background-color: #B8860B;
     color: white;
-    border-radius: 6px;
+    border-radius: 4px;
     cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #A67C00;
+    transform: scale(1.05);
 }

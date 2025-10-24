@@ -40,7 +40,7 @@ def prijava(request):
         if user:
             login(request, user)
             return redirect_by_role(request.user)
-        error = 'Pogresni kredencijali'
+        error = 'Pogrešni kredencijali'
     return render(request, 'prijava/prijava.html', context={'error': error})
 
 def odjava(request):
@@ -86,7 +86,7 @@ def restauracija(request):
             reset_password(user)
             msg = 'Lozinka poslata'
         except:
-            msg = 'Nepostojeca email adresa'
+            msg = 'Nepostojeća email adresa'
             return render(request, 'prijava/restauracija.html', context={'msg': msg, 'success': False})
     return render(request, 'prijava/restauracija.html', context={'msg': msg, 'success': True})
 
