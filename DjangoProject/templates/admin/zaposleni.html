@@ -36,7 +36,7 @@
                     {% csrf_token %}
                     <input type="hidden" name="id" value="{{ z.id }}">
                     <button type="submit" onclick="return confirm('Da li ste sigurni da želite da obrišete zaposlenog?')">
-                        <img src="{% static 'images/trash.png' %}" alt="Obriši" width="32" height="32">
+                        <img src="{% static 'images/trash.png' %}" width="32" height="32" id="trash">
                     </button>
                 </form>
             </td>

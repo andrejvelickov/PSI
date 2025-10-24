@@ -74,5 +74,5 @@ class ArtikalForm(forms.Form):
         required=True,
         queryset=TipArtikla.objects.all(),
         widget=forms.Select(attrs={'style': 'padding:8px; font-size:1em; width:200px; margin-top:5px;'}),
-        error_messages={'required': 'Molimo izaberite tip zaposlenog.'}
+        error_messages={'required': 'Molimo izaberite tip artikla.'}
     )

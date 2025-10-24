@@ -10,7 +10,7 @@ body {
 }
 
 header {
-    background-color: #0000a3;
+    background-color: #3A3722;
     color: white;
     padding: 15px 20px;
     font-size: 1.5em;
@@ -28,7 +28,7 @@ nav {
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    background-color: #f0f0f0;
+    background-color: #6D6B44;
     padding-top: 20px;
     width: 200px;
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
@@ -42,7 +42,7 @@ nav {
 
 .nav-links a {
     padding: 10px 20px;
-    color: black;
+    color: white;
     text-decoration: none;
     border-bottom: 1px solid #d3d3d3;
 }
@@ -52,7 +52,7 @@ nav {
 }
 
 .nav-links a:hover {
-    background-color: #ddd;
+    background-color: #858255;
 }
 
 .nav-logo {
@@ -67,7 +67,23 @@ nav {
 }
 
 main {
+    position: relative;
     flex-grow: 1;
-    padding: 20px 20px 20px 40px;
-    background-color: white;
+    padding: 30px 30px 30px 30px;
+    background-image: url("../../images/pozadina.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+main::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid black;
+    pointer-events: none;
 }

@@ -25,13 +25,14 @@
             {% if form.cena.errors %}
                 <span style="color:red;">{{ form.cena.errors.0 }}</span>
             {% endif %}
-
+        </p>
         <p>
             {{ form.tip.label_tag }}<br>
             {{ form.tip }}
             {% if form.tip.errors %}
                 <span style="color:red;">{{ form.tip.errors.0 }}</span>
             {% endif %}
+        </p>
         <br>
         <button class="add-button" type="submit">
         Sačuvaj

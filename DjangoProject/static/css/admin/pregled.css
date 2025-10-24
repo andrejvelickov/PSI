@@ -22,13 +22,14 @@ form .add-button {
 }
 
 th {
-    background-color: #0000a3;
+    background-color: #B8860B;
     color: white;
     font-weight: 600;
     font-size: 1em;
     padding: 8px 10px;
     text-align: center;
     vertical-align: middle;
+    border: 2px solid black;
 }
 
 td {
@@ -36,7 +37,7 @@ td {
     font-size: 1em;
     text-align: center;
     vertical-align: middle;
-    border: 1px solid #ccc;
+    border: 2px solid black;
 }
 
 table {
@@ -65,16 +66,16 @@ table .table-button {
     padding: 6px 12px;
     font-size: 0.95em;
     font-weight: 600;
-    background-color: #0000a3;
+    background-color: #B8860B;
     color: white;
-    border: 1px solid #000;
     border-radius: 5px;
     cursor: pointer;
     transition: background 0.2s ease-in-out, transform 0.2s ease-in-out;
+    border: 1px solid black;
 }
 
 table .table-button:hover {
-    background-color: #00008b;
+    background-color: #A67C00;
     transform: scale(1.05);
 }
 
@@ -119,9 +120,8 @@ table td form button {
     padding: 10px 22px;
     font-size: 1em;
     font-weight: bold;
-    background-color: #0000a3;
+    background-color: #B8860B;
     color: white;
-    border: 1px solid #000;
     border-radius: 4px;
     cursor: pointer;
     margin: 20px 0 20px 40px;
@@ -129,7 +129,7 @@ table td form button {
 }
 
 .add-button:hover {
-    background-color: #00008b;
+    background-color: #A67C00;
     transform: scale(1.05);
 }
 
