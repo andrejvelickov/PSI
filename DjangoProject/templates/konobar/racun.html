@@ -9,8 +9,10 @@
 {% endblock %}
 {% block content %}
 <h1>Pregled računa</h1>
-    <h2>Konobar: konobar</h2>
-    <h2>Broj stola: broj_stola</h2>
+    {% if not stavke|length == 0 %}
+    <h2>Konobar: {{ konobar }}</h2>
+    <h2>Broj stola: {{ sto }}</h2>
+    {% endif %}
     
     {% if stavke|length == 0 %}
         <br>
@@ -67,11 +69,13 @@
         </a>
         </div>
         <div>
-        <a href="{% url 'stavka' %}">
-            <button type="button" class="add-button">
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="id" value="{{ sto }}">
+            <button type="submit" name="action" value="close" class="add-button">
                 Zatvori račun
             </button>
-        </a>
+        </form>
         </div>
         
         

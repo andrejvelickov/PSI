@@ -2,6 +2,7 @@
 from datetime import date, timedelta
 from itertools import zip_longest
 
+
 from django.db.models import F
 from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
@@ -173,6 +174,14 @@ def racun(request, id):
 
     if request.method == "POST":
         id1 = request.POST.get("id")
+        action = request.POST.get("action")
+
+        if action == "close":
+            racun = Racun.objects.filter(sto = id).first()
+            racunId = racun.id
+            Racun.objects.filter(id = racunId).update(status = "Z")
+            return redirect('racun', id)
+
 
         taStavka = get_object_or_404(Stavka, id=id1)
 
@@ -183,22 +192,29 @@ def racun(request, id):
         cenaStavka = taStavka.cena
 
 
-        action = request.POST.get("action")
-
         if action == "inc":
             Stavka.objects.filter(id=id1).update(kolicina = kolicinaStavka + 1)
-            Stavka.objects.filter(id=id1).update(cena = cenaStavka + cenaArtikal)
+            Stavka.objects.filter(id=id1).update(cena = (kolicinaStavka + 1) * cenaArtikal)
             Artikal.objects.filter(id=taStavka.artikal.id).update(kolicina_na_stanju = F("kolicina_na_stanju") - 1)
 
-        else:
+        elif action == "dec":
+
+            if kolicinaStavka == 1:
+                Stavka.objects.filter(id=id1).delete()
+                racunId = Racun.objects.filter(sto=id, status='O').first()
+                stavke = Stavka.objects.filter(racun=racunId.id)
+                if not stavke:
+                    Racun.objects.filter(id=racunId.id).update(status="Z")
+                return redirect('racun', id)
+
             Stavka.objects.filter(id=id1).update(kolicina=kolicinaStavka - 1)
-            Stavka.objects.filter(id=id1).update(cena=cenaStavka - cenaArtikal)
+            Stavka.objects.filter(id=id1).update(cena=(kolicinaStavka - 1) * cenaArtikal)
             Artikal.objects.filter(id=taStavka.artikal.id).update(kolicina_na_stanju=F("kolicina_na_stanju") + 1)
+
 
         return redirect('racun', id)
 
-    racunId = Racun.objects.filter(sto=id).first()
-
+    racunId = Racun.objects.filter(sto=id, status='O').first()
     if racunId is None:
         stavke_list = []
         return render(request, "konobar/racun.html", {"stavke": stavke_list})
@@ -218,7 +234,7 @@ def racun(request, id):
         })
 
 
-    return render(request, "konobar/racun.html", {"stavke": stavke_list})
+    return render(request, "konobar/racun.html", {"stavke": stavke_list, "konobar" : request.user.username, "sto" : id})
 
 def stavka(request):
     return render(request)
