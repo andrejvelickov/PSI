@@ -8,7 +8,8 @@
 {% endblock %}
 
 {% block content %}
-<h1>Statistika{% if tip %} za tip "{{ tip.naziv }}"{% endif %} (poslednjih {{ interval }} dana)</h1>
+<h1>Statistika{% if tip %} za tip "{{ tip }}"{% endif %} (poslednjih {{ interval }} dana)</h1>
+
 
 <table>
     <tr>
@@ -25,7 +26,14 @@
         <td colspan="2">Nema podataka za izabrani period.</td>
     </tr>
     {% endfor %}
+
+    {% if prikaz_ukupno and ukupno %}
+    <tr>
+        <td colspan="2" id="ukupno"><strong>Ukupno: {{ ukupno }}</strong></td>
+    </tr>
+    {% endif %}
 </table>
+
 
 <a href="{% url 'statistika' %}">
     <button type="button" class="nazad">Nazad</button>

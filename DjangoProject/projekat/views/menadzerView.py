@@ -8,7 +8,7 @@ from django.utils import timezone
 import qrcode
 from django.http import JsonResponse
 from django.shortcuts import render, redirect
-from projekat.models import Artikal, TipArtikla, Stavka, Sto, Dostava, Rezervacija, Smena, Zaposleni
+from projekat.models import Artikal, TipArtikla, Stavka, Sto, Dostava, Rezervacija, Smena, Zaposleni, Racun
 from projekat.views.utils import redirect_by_role
 
 
@@ -552,16 +552,26 @@ def napravi_statistiku(request):
     """
     **Opis**
 
-    Generiše statistiku prometa :model:`projekat.Artikal` u zadatom vremenskom intervalu i po :model:`projekat.TipArtikla`/:model:`projekat.Artikal`.
+    Generiše statistiku prometa :model:`projekat.Artikal` u zadatom vremenskom intervalu, filtriranu po :model:`projekat.TipArtikla` ili po konkretnom :model:`projekat.Artikal`.
 
     **Context**
 
-    ``statistika``
-        Dictionary {naziv_artikla: ukupna_suma}.
-    ``naziv_filtera``
-        Naziv tipa ili artikla po kojem je filtrirano.
-    ``interval``
-        Vremenski interval u danima.
+        ``statistika``
+            Dictionary gde je ključ naziv artikla, a vrednost ukupna suma prodaje tog artikla
+            u zadatom periodu. Primer: {'Mleko': 1200, 'Hleb': 800}
+
+        ``tip``
+            String koji predstavlja naziv tipa artikla ili naziv konkretnog artikla po kojem je filtrirano.
+
+        ``interval``
+            Broj dana za koji je generisana statistika.
+
+        ``ukupno``
+            Ukupna suma svih stavki u filtriranom skupu (suma po svim artiklima).
+
+        ``prikaz_ukupno``
+            Boolean koji označava da li treba prikazati red sa ukupnom sumom u šablonu
+            (True ako je filtrirano po tipu, False ako je filtrirano po konkretnom artiklu).
 
     **Template**
 
@@ -576,50 +586,56 @@ def napravi_statistiku(request):
         return redirect_by_role(request.user)
 
     if request.method == 'POST':
-        izbor = request.POST.get('tip_artikla')  # može biti 'tip_3' ili 'artikal_5'
+        izbor = request.POST.get('tip_artikla')  # npr. "tip_3" ili "artikal_5"
         interval_str = request.POST.get('vremenski_interval', '')
 
-        # Ako polja nisu popunjena, vrati na formu sa porukom
         if not izbor or not interval_str:
             return redirect('statistika')
 
         interval_dana = int(interval_str)
-        pocetak = timezone.now() - timedelta(days=interval_dana)
+        pocetak = timezone.now().date() - timedelta(days=interval_dana)
 
-        # Odredi da li je izabran tip ili artikal
-        artikli = Artikal.objects.all()
+        # 1. Nadji sve zatvorene racune u periodu
+        racuni = Racun.objects.filter(
+            status='Z',
+            datum_otvaranja__gte=pocetak,
+            datum_otvaranja__lte=timezone.now().date()
+        )
+
+        # 2. Nadji sve stavke koje pripadaju tim racunima
+        stavke = Stavka.objects.filter(racun__in=racuni)
+
         naziv_filtera = None
-
+        prikaz_ukupno = False
+        # 3. Filtriranje stavki po tipu ili konkretnom artiklu
         if izbor.startswith('tip_'):
             tip_id = int(izbor.split('_')[1])
-            artikli = artikli.filter(tip_artikla_id=tip_id)
+            stavke = stavke.filter(artikal__tip_artikla_id=tip_id)
             naziv_filtera = TipArtikla.objects.get(id=tip_id).naziv
+            prikaz_ukupno = True
 
         elif izbor.startswith('artikal_'):
             artikal_id = int(izbor.split('_')[1])
-            artikli = artikli.filter(id=artikal_id)
+            stavke = stavke.filter(artikal_id=artikal_id)
             naziv_filtera = Artikal.objects.get(id=artikal_id).naziv
+            prikaz_ukupno = False
 
-        # Nađi stavke u datom periodu za odabrane artikle
-        stavke = Stavka.objects.filter(
-            racun__status='Z',
-            racun__sto__rezervacija__datum_vreme__gte=pocetak,
-            artikal__in=artikli
-        )
-
-        # Izračunaj ukupan prihod po artiklu
+        # 4. Napravi dict {naziv_artikla: ukupna_suma}
         statistika = {}
+        ukupno = 0
         for s in stavke:
             naziv = s.artikal.naziv
-            statistika[naziv] = statistika.get(naziv, 0) + s.cena * s.kolicina
+            statistika[naziv] = statistika.get(naziv, 0) + s.cena
+            ukupno+=s.cena
 
+        # 5. Renderuj HTML kao u tvom šablonu
         return render(request, 'menadzer/statistika_rezultat.html', {
             'statistika': statistika,
-            'naziv_filtera': naziv_filtera,
-            'interval': interval_dana
+            'tip': naziv_filtera,
+            'interval': interval_dana,
+            'ukupno': ukupno,
+            'prikaz_ukupno': prikaz_ukupno,
         })
-
-        # Ako neko dođe GET-om
     return redirect('statistika')
 def qr_kod(request):
     """

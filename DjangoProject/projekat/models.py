@@ -1,6 +1,5 @@
 # Aleksa Sekulic 0021/2022
-
-
+from django.utils import timezone
 from django.contrib.auth.models import User
 from django.db import models
 
@@ -113,6 +112,7 @@ class Racun(models.Model):
     konobar = models.ForeignKey(Zaposleni, on_delete=models.CASCADE)
     sto = models.ForeignKey(Sto, on_delete=models.CASCADE)
     status = models.CharField(max_length=1)
+    datum_otvaranja = models.DateField(default=timezone.now)
     class Meta:
         db_table = 'racun'
 
