@@ -1,25 +1,18 @@
 /* Lazar Stanivukovic 0590/2022 */
-main {
-    padding: 20px;
-}
 
 /* Tabela */
 table {
     border-collapse: collapse;
-    margin-top: 20px;
     width: auto;
+    margin: 20px 0 40px 40px;
 }
 
 table td {
-    padding: 8px;
-    border: 1px solid #ccc;
-}
-
-table tr:first-child td,
-table tr:nth-child(2) td {
-    font-weight: bold;
+    padding: 8px 8px;
+    border: 2px solid black;
     text-align: center;
 }
+
 
 table tr td:first-child {
     font-weight: bold;
@@ -29,24 +22,29 @@ table tr td:first-child {
 select#worker {
     padding: 6px;
     font-size: 1em;
-    margin-left: 10px;
+    margin-left: 40px;
+    margin-top: 10px;
 }
 
 /* Dugme Sačuvaj */
 button[type="submit"] {
-    padding: 10px 24px;
+    padding: 10px 22px;
     font-size: 1em;
     font-weight: bold;
-    background-color: #a30000;
+    background-color: #B8860B;
     color: white;
-    border: 1px solid #000;
     border-radius: 4px;
     cursor: pointer;
-    margin-top: 20px;
+    margin: 20px 0 20px 40px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: #A67C00;
+    transform: scale(1.05);
 }
 
 /* Labela pored dropdown-a */
 p label {
-    font-weight: bold;
-    margin-right: 5px;
+    margin-left: 40px;
 }

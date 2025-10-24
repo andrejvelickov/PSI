@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="{% static 'css/menadzer/statistika.css' %}">
 {% endblock %}
 {% block content %}
-<h2>Statistika</h2>
+<h1>Statistika</h1>
 <form id="statistikaForm" method="POST" action="{% url 'napravi_statistiku' %}">
     {% csrf_token %}
     <div class="form-group">
-        <label for="tip_artikla"><strong>Artikli i tipovi:</strong></label>
+        <label for="tip_artikla"><strong>Artikli i tipovi:</strong></label><br>
         <select id="tip_artikla" name="tip_artikla" required>
             <option value="">-- Izaberi artikal ili tip artikla --</option>
             <optgroup label="Artikli">
@@ -28,7 +28,7 @@
     </div>
 
     <div class="form-group">
-        <label for="vremenski_interval"><strong>Vremenski interval:</strong></label>
+        <label for="vremenski_interval"><strong>Vremenski interval:</strong></label><br>
         <select id="vremenski_interval" name="vremenski_interval" required>
             <option value="">-- Izaberi vremenski interval --</option>
             <option value="7">Poslednjih 7 dana</option>

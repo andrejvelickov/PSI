@@ -11,7 +11,7 @@
 {% block content %}
 
     <script src="{% static 'js/napravi_rezervaciju.js' %}"></script>
-    <h2>Napravi novu rezervaciju</h2>
+    <h1>Napravi novu rezervaciju</h1>
 
     <form id="rezervacijaForm" method="POST">
         {% csrf_token %}
@@ -42,7 +42,7 @@
         <input type="text" name="ime" id="ime" maxlength="45" required>
 
         <!-- Submit -->
-        <button type="submit">Sačuvaj rezervaciju</button>
+        <button type="submit">Sačuvaj</button>
     </form>
 
 {% endblock %}

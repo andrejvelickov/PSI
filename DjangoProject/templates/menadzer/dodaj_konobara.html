@@ -32,7 +32,7 @@
 
             <!-- Third row: Assigned workers -->
             <tr>
-                <td >Upošljeni konobari</td>
+                <td >Upošljeni<br>konobari</td>
                 <td >
                     {% for worker in assigned_konobari %}
                         {{ worker }}<br>
@@ -44,8 +44,8 @@
         </table>
 
         <!-- Dropdown to add new worker -->
-        <p >
-            <label for="worker"><strong>Dodaj konobara:</strong></label>
+        <p>
+            <label for="worker"><strong>Dodaj konobara:</strong></label><br>
             <select name="worker" id="worker" required >
                 <option value="" disabled selected>Odaberite konobara</option>
                 {% for worker in available_konobari %}

@@ -1,44 +1,47 @@
 /* Lazar Stanivukovic 0590/2022 */
+
+h1 {
+    margin: 20px 0 40px 40px;
+}
+
 table {
     border-collapse: collapse;
     width: auto;
-    margin-top: 20px;
-
-}
-
-table th,
-table td {
-    padding: 8px;
-    border: 1px solid #ccc;
     text-align: center;
+    max-width: 90%;
+    margin: 20px 0 20px 40px;
+    font-family: Arial, sans-serif;
+    table-layout: auto;
 }
 
 table th,
 table td {
-    padding: 8px;
-    border: 2px solid black; /* jače crne ivice */
+    padding: 8px 10px;
+    border: 2px solid black;
     text-align: center;
 }
 
 /* Zaglavlje tabele */
 table th {
-    background-color: #a30000;
+    background-color: #B8860B;
     color: white;
     font-weight: bold;
 }
 
 /* Dugme "Nazad" */
 button.nazad {
-    padding: 6px 12px;      /* kompaktno dugme */
+    padding: 10px 22px;
     font-size: 1em;
     font-weight: bold;
-    background-color: #a30000;
+    background-color: #B8860B;
     color: white;
-    border: 1px solid #000;
     border-radius: 4px;
     cursor: pointer;
+    margin: 20px 0 20px 40px;
+    transition: background 0.2s, transform 0.2s;
+}
 
-    display: inline-block;
-    width: auto;
-    margin-top: 20px;
+button.nazad:hover {
+    background-color: #A67C00;
+    transform: scale(1.05);
 }

@@ -1,12 +1,8 @@
 /* Lazar Stanivukovic 0590/2022 */
-main {
-    padding: 20px 20px 20px 40px;
-    background-color: white;
-}
 
 /* Naslov */
-main h2 {
-    margin: 25px 0 15px;
+h1 {
+    margin: 20px 0 20px 40px;
 }
 
 /* Tabela */
@@ -14,19 +10,22 @@ table {
     border-collapse: collapse;
     width: auto;
     text-align: center;
-    border: 1px solid #ccc;
+    max-width: 90%;
+    margin: 20px 0 20px 40px;
+    font-family: Arial, sans-serif;
+    table-layout: auto;
 }
 
 table th,
 table td {
-    padding: 10px 15px;
-    border: 1px solid #ccc;
+    padding: 8px 10px;
+    border: 2px solid black;
     white-space: nowrap;
 }
 
 /* Zaglavlje tabele */
 table thead tr {
-    background-color: #a30000;
+    background-color: #B8860B;
     color: white;
     font-weight: bold;
 }
@@ -43,13 +42,18 @@ table select {
 
 /* Dugme za novu dostavu */
 button.napravi-dostavu {
-    padding: 10px 24px;
+    padding: 10px 22px;
     font-size: 1em;
     font-weight: bold;
-    background-color: #a30000;
+    background-color: #B8860B;
     color: white;
-    border: 1px solid #000;
     border-radius: 4px;
     cursor: pointer;
-    margin-top: 20px;
+    margin: 20px 0 20px 40px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button.napravi-dostavu:hover {
+    background-color: #A67C00;
+    transform: scale(1.05);
 }

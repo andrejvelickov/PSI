@@ -1,25 +1,35 @@
 /* Lazar Stanivukovic 0590/2022 */
-.form-group {
-    margin-top: 20px;
+
+h1 {
+    margin: 20px 0 40px 40px;
 }
 
-.form-group label {
-    margin-right: 10px;
+#statistikaForm {
+    margin: 20px 0 20px 40px;
+}
+
+.form-group {
+    margin-top: 30px;
 }
 
 .form-group select {
-    margin-left: 10px;
+    margin-top: 10px;
     padding: 5px;
 }
 
 .btn-submit {
-    padding: 10px 24px;
+    padding: 10px 22px;
     font-size: 1em;
     font-weight: bold;
-    background-color: #a30000;
+    background-color: #B8860B;
     color: white;
-    border: 1px solid #000;
     border-radius: 4px;
     cursor: pointer;
-    margin-top: 20px;
+    margin-top: 40px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #A67C00;
+    transform: scale(1.05);
 }

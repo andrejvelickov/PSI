@@ -8,7 +8,7 @@
 
 {% block content %}
 
-    <h2>Napravi novu dostavu</h2>
+    <h1>Napravi novu dostavu</h1>
 
     {% if error %}
     <p class="error-message">{{ error }}</p>
@@ -31,7 +31,7 @@
         <input type="number" name="kolicina" id="kolicina" min="1" required>
 
         <!-- Submit button -->
-        <button type="submit">Sačuvaj dostavu</button>
+        <button type="submit">Sačuvaj</button>
     </form>
 
 {% endblock %}

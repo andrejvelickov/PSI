@@ -8,9 +8,9 @@
 {% endblock %}
 
 {% block content %}
-<h2>Statistika{% if tip %} za tip "{{ tip.naziv }}"{% endif %} (poslednjih {{ interval }} dana)</h2>
+<h1>Statistika{% if tip %} za tip "{{ tip.naziv }}"{% endif %} (poslednjih {{ interval }} dana)</h1>
 
-<table border="1" cellpadding="8" cellspacing="0">
+<table>
     <tr>
         <th>Artikal</th>
         <th>Ukupan prihod (RSD)</th>
