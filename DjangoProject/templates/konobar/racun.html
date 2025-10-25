@@ -21,7 +21,7 @@
         <form method="post" style="display:inline;">
         {% csrf_token %}
         <a href="{% url 'racun' sto %}">
-            <button type="submit" class="add-button" name="action" value="open">
+            <button type="submit" class="add-button" name="action" value="open" id="open">
                 Otvori račun
             </button>
         </a>
@@ -32,7 +32,6 @@
             <th>Količina</th>
             <th>Jedinična cena</th>
             <th>Cena</th>
-            <th></th>
         {% if not stavke|length == 0 %}
         {% for s in stavke %}
         <tr>
@@ -40,21 +39,21 @@
             <td class="td1">{{ s.kolicina }}</td>
             <td class="td1">{{ s.jcena }}</td>
             <td class="td1">{{ s.cena }}</td>
-            <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+            <td>
                 <form method="post" style="display:inline;">
                     {% csrf_token %}
                     <input type="hidden" name="id" value="{{ s.id }}">
                 
                     {% if s.preostala_kolicina == 0 %}
-                        <button style="padding: 5px 10px; font-size: 1em; font-weight: bold; margin-right: 10px;" type="submit" name="action" value="inc" disabled>+</button>
+                        <button class="table-button" type="submit" name="action" value="inc" disabled>+</button>
                     {% else %}
-                        <button style="padding: 5px 10px; font-size: 1em; font-weight: bold; margin-right: 10px;" type="submit" name="action" value="inc">+</button>
+                        <button class="table-button" type="submit" name="action" value="inc">+</button>
                     {% endif %}
                 
                     {% if s.kolicina == 0 %}
-                        <button style="padding: 5px 10px; font-size: 1em; font-weight: bold;" type="submit" name="action" value="dec" disabled>-</button>
+                        <button class="table-button" type="submit" name="action" value="dec" disabled>-</button>
                     {% else %}
-                        <button style="padding: 5px 10px; font-size: 1em; font-weight: bold;" type="submit" name="action" value="dec">-</button>
+                        <button class="table-button" type="submit" name="action" value="dec">-</button>
                     {% endif %}
 
                 </form>
@@ -65,13 +64,13 @@
         </table>
         <div>
         <a href="{% url 'stavka' sto %}">
-            <button type="button" class="add-button" id="ns">
+            <button type="button" class="add-button">
                 Nova stavka
             </button>
         </a>
         </div>
         <div>
-        <form method="post">
+        <form method="post" class="close-form">
             {% csrf_token %}
             <input type="hidden" name="id" value="{{ sto }}">
             <button type="submit" name="action" value="close" class="add-button">
@@ -79,7 +78,6 @@
             </button>
         </form>
         </div>
-        
         
     {% endif %}
 {% endblock %}

@@ -17,8 +17,8 @@
         {% csrf_token %}
 
         <p>
-            <label for="artikal">Naziv artikla</label><br><br>
-            <select name="nazivArtikla" id="artikal" class="form-select" required>
+            <label for="artikal">Naziv artikla:</label><br>
+            <select name="nazivArtikla" id="artikal" class="form-select input-polje form-input" required>
                 <option value="" disabled selected>— izaberi artikal —</option>
                 {% for a in artikli %}
                     <option value="{{ a.naziv }}">
@@ -31,8 +31,8 @@
         </p>
 
         <p>
-            <label for="kolicina">Količina</label><br><br>
-            <input type="number" min="1" name="kolicinaArtikla">
+            <label for="kolicina">Količina:</label><br>
+            <input type="number" min="1" name="kolicinaArtikla" class="input-polje form-input">
         </p>
         
 

@@ -17,24 +17,24 @@ from projekat.views.utils import redirect_by_role
 
 def konobar(request):
     """
-        **Opis**
+    **Opis**
 
-        Prikazuje profil :model:`projekat.Zaposleni` ako je ulogovan i ima tip 'K'.
+    Prikazuje profil :model:`projekat.Zaposleni` ako je ulogovan i ima tip 'K'.
 
-        **Context**
+    **Context**
 
-        ``prosecnaOcena``
-            Prosečna ocena trenutno prijavljenog konobara.
-        ``brojOcena``
-            Broj ocena trenutno prijavljenog konobara.
+    ``prosecnaOcena``
+        Prosečna ocena trenutno prijavljenog konobara.
+    ``brojOcena``
+        Broj ocena trenutno prijavljenog konobara.
 
-        **Template**
+    **Template**
 
-        :template:`konobar/profil.html`
+    :template:`konobar/profil.html`
 
-        :param: request: HTML request
-        :return: response: HTML response ili redirect ako nije konobar
-        """
+    :param: request: HTML request
+    :return: response: HTML response ili redirect ako nije konobar
+    """
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'K':
@@ -57,26 +57,26 @@ def konobar(request):
 
 def smene(request):
     """
-        **Opis**
+    **Opis**
 
-        Prikazuje raspored :model:`projekat.Smena` za trenutnu nedelju. Svaki dan prikazuje angažovanost prijavljenog konobara po smenama.
+    Prikazuje raspored :model:`projekat.Smena` za trenutnu nedelju. Svaki dan prikazuje angažovanost prijavljenog konobara po smenama.
 
-        **Context**
+    **Context**
 
-        ``week_dates``
-            Lista datuma za trenutnu nedelju (ponedeljak → nedelja).
-        ``firstShift``
-            Lista angažovanosti konobara u prvoj smeni (08:00-16:00) po danima.
-        ``secondShift``
-            Lista angažovanosti konobara u drugoj smeni (16:00-00:00) po danima.
+    ``week_dates``
+        Lista datuma za trenutnu nedelju (ponedeljak → nedelja).
+    ``firstShift``
+        Lista angažovanosti konobara u prvoj smeni (08:00-16:00) po danima.
+    ``secondShift``
+        Lista angažovanosti konobara u drugoj smeni (16:00-00:00) po danima.
 
-        **Template**
+    **Template**
 
-        :template:`konobar/raspored.html`
+    :template:`konobar/raspored.html`
 
-        :param: request: HTML request
-        :return: response: HTML response ili redirect ako nije konobar
-        """
+    :param: request: HTML request
+    :return: response: HTML response ili redirect ako nije konobar
+    """
     if not request.user.is_authenticated:
         return redirect('prijava')
     if request.user.zap.tip != 'K':
@@ -110,19 +110,19 @@ def stolovi(request):
     """
      **Opis**
 
-        Prikazuje sve :model:`projekat.Polja` u :model:`projekat.Sto` koji su ukljuceni u raspored prostora.
+    Prikazuje sve :model:`projekat.Polja` u :model:`projekat.Sto` koji su ukljuceni u raspored prostora.
 
-        **Context**
+    **Context**
 
-        ``polja``
-            Niz :model:`projekat.Polja`.
+    ``polja``
+        Niz :model:`projekat.Polja` sa dodatnim inoformacijama zauzetosti od strane drugog konobara (odnosi se na sto na tom polju).
 
-        **Template**
+    **Template**
 
-        :template:`admin/raspored_stolova.html`
+    :template:`konobar/stolovi.html`
 
-        :param: request: HTML request
-        :return: response: HTML response
+    :param: request: HTML request
+    :return: response: HTML response ili redirect ako nije konobar
     """
     if not request.user.is_authenticated:
         return redirect('prijava')
@@ -156,9 +156,10 @@ def stolovi(request):
                     zauzet = False
                     racunSto = Racun.objects.filter(sto=sto.id, status="O").first()
                     if racunSto:
-                        konobar = Racun.objects.filter(konobar=request.user.zap.id).first()
-                        if not konobar:
+                        if racunSto.konobar_id != request.user.zap.id:
                             zauzet = True
+                        else:
+                            zauzet = False
 
                 polja_data.append({
                     "x": x * cell_size,
@@ -181,6 +182,29 @@ def stolovi(request):
     return render(request, "konobar/stolovi.html", {"polja": polja_data})
 
 def racun(request, id):
+    """
+    **Opis**
+
+    Prikazuje sve :model:`projekat.Stavka` u :model:`projekat.Racun` koji se nalaze na računu datog stola.
+
+    **Context**
+
+    ``konobar``
+        :model:`projekat.Zaposleni`. tipa konobar koji uslužuje dati sto na datom računu.
+    ``stavke``
+        Niz :model:`projekat.Stavka`.
+    ``id``
+         :model:`projekat.Sto`. na kom je otvoren dati račun.
+    ``otvoren``
+        Vrednost 0 ili 1 koja govori da li za dati sto otvoren račun.
+
+    **Template**
+
+    :template:`konobar/racun.html`
+
+    :param: request: HTML request, id: identifikator :model:`projekat.Sto`
+    :return: response: HTML response ili redirect ako nije konobar
+    """
 
     if not request.user.is_authenticated:
         return redirect('prijava')
@@ -260,6 +284,25 @@ def racun(request, id):
     return render(request, "konobar/racun.html", {"stavke": stavke_list, "konobar" : request.user.username, "sto" : id, "otvoren" : otvoren})
 
 def stavka(request, id):
+    """
+    **Opis**
+
+    Prikaz i dodavanje :model:`projekat.Stavka` na otvoreni :model:`projekat.Racun` datog stola.
+
+    **Context**
+
+    ``artikli``
+        Niz :model:`projekat.Artikal` naziva.
+    ``nedovoljno``
+        Vrednost 0 ili 1 koja govori da li postoji dovoljan broj artikala na stanju za trazenu porudzbinu.
+
+     **Template**
+
+    :template:`konobar/stavka.html`
+
+    :param: request: HTML request, id: identifikator :model:`projekat.Sto`
+    :return: response: HTML response ili redirect ako nije konobar
+    """
 
     if not request.user.is_authenticated:
         return redirect('prijava')
