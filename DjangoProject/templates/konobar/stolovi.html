@@ -12,13 +12,23 @@
     <div class="floor">
     {% for p in polja %}
         {% if p.sto_id %}
-            <a href="{% url 'racun' p.sto_id %}">
-            <div class="table round cell"
-                 data-x="{{ p.x }}" data-y="{{ p.y }}"
-                 style="left: {{ p.x }}px; top: {{ p.y }}px;">
-                {{ p.sto_id }}
-            </div>
-            </a>
+            {% if p.zauzet %}
+                <a>
+                    <div class="table-disabled round cell"
+                        data-x="{{ p.x }}" data-y="{{ p.y }}"
+                        style="left: {{ p.x }}px; top: {{ p.y }}px;">
+                        {{ p.sto_id }}
+                    </div>
+                </a>
+            {% else %}
+                <a href="{% url 'racun' p.sto_id %}">
+                    <div class="table round cell"
+                        data-x="{{ p.x }}" data-y="{{ p.y }}"
+                        style="left: {{ p.x }}px; top: {{ p.y }}px;">
+                        {{ p.sto_id }}
+                    </div>
+                </a>
+            {% endif %}
         {% elif p.blokirano %}
             <div class="blocked-cell cell"
                  data-x="{{ p.x }}" data-y="{{ p.y }}"

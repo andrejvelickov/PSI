@@ -19,6 +19,7 @@ h1 {
                         #e8e8e8 50%, #f0f0f0 50%,
                         #f0f0f0 75%, #e8e8e8 75%, #e8e8e8 100%);
     background-size: 40px 40px;
+    border: 2px solid black;
 }
 
 .table {
@@ -27,6 +28,22 @@ h1 {
     height: 60px;
     border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #00a300, #028d02);
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: grab;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.table-disabled {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #4d6b57, #2e3e33);
     color: white;
     font-weight: bold;
     display: flex;

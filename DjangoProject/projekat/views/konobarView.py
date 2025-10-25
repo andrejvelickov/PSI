@@ -10,7 +10,8 @@ import json
 
 from django.utils import timezone
 
-from projekat.models import Recenzija, Smena, Polje, Sto, Stavka, Artikal, Racun
+
+from projekat.models import Recenzija, Smena, Polje, Sto, Stavka, Artikal, Racun, Zaposleni
 from projekat.views.adminView import artikli
 from projekat.views.utils import redirect_by_role
 
@@ -147,11 +148,23 @@ def stolovi(request):
             polje = polja.get((x, y))
             if polje:
                 sto = next((s for s in stolovi if s.polje_id == polje.id), None)
+
                 blokirano = not bool(sto)
+                zauzet = False
+
+                if not blokirano:
+                    zauzet = False
+                    racunSto = Racun.objects.filter(sto=sto.id, status="O").first()
+                    if racunSto:
+                        konobar = Racun.objects.filter(konobar=request.user.zap.id).first()
+                        if not konobar:
+                            zauzet = True
+
                 polja_data.append({
                     "x": x * cell_size,
                     "y": y * cell_size,
                     "blokirano": blokirano,
+                    "zauzet": zauzet,
                     "sto_id": sto.id if sto else None,
                     "broj_stola": broj_map.get(polje.id) if sto else None
                 })
@@ -160,6 +173,7 @@ def stolovi(request):
                     "x": x * cell_size,
                     "y": y * cell_size,
                     "blokirano": False,
+                    "zauzet": False,
                     "sto_id": None,
                     "broj_stola": None
                 })
