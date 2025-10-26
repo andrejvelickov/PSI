@@ -245,11 +245,7 @@ def racun(request, id):
 
             if kolicinaStavka == 1:
                 Stavka.objects.filter(id=id1).delete()
-                racunId = Racun.objects.filter(sto=id, status='O').first()
-                stavke = Stavka.objects.filter(racun=racunId.id)
-                if not stavke:
-                    Racun.objects.filter(id=racunId.id).update(status="Z")
-                return redirect('racun', id)
+
 
             Stavka.objects.filter(id=id1).update(kolicina=kolicinaStavka - 1)
             Stavka.objects.filter(id=id1).update(cena=(kolicinaStavka - 1) * cenaArtikal)
