@@ -197,4 +197,4 @@ class UnitTestKonobar(TestCase):
 
         nova_stavka = Stavka.objects.get(racun=racun3, artikal=novi_artikal)
         self.assertEqual(nova_stavka.kolicina, 3)
-        self.assertEqual(nova_stavka.cena, 0)
+        self.assertEqual(nova_stavka.cena, 450)

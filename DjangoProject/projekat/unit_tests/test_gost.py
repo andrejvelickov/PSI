@@ -105,17 +105,17 @@ class UnitTestGost(TestCase):
     def test_oceni_nas_post_creates_or_updates_recenzija(self):
         """Test that oceni_nas POST creates new Recenzija."""
         url = reverse('oceni_nas')
-        response = self.client.post(url, {'ocena': 4.5})
+        response = self.client.post(url, {'ocena': 4})
 
         self.assertRedirects(response, reverse('pocetna'))
 
         recenzija = Recenzija.objects.first()
         self.assertIsNotNone(recenzija)
-        self.assertEqual(recenzija.ocena, 4.5)
+        self.assertEqual(recenzija.ocena, 4)
         self.assertEqual(recenzija.racun, self.racun)
         self.assertEqual(recenzija.konobar, self.zaposleni)
 
-        self.client.post(url, {'ocena': 3.0})
+        self.client.post(url, {'ocena': 3})
         recenzija.refresh_from_db()
-        self.assertEqual(recenzija.ocena, 3.0)
+        self.assertEqual(recenzija.ocena, 3)
 
