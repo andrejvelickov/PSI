@@ -43,7 +43,7 @@ h1 {
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #B8865F, #000000);
+    background: #807e7c;
     color: white;
     font-weight: bold;
     display: flex;

@@ -238,7 +238,7 @@ def racun(request, id):
 
         if action == "inc":
             Stavka.objects.filter(id=id1).update(kolicina = kolicinaStavka + 1)
-            Stavka.objects.filter(id=id1).update(cena = (kolicinaStavka + 1) * cenaArtikal)
+            Stavka.objects.filter(id=id1).update(cena=F("cena") + cenaArtikal)
             Artikal.objects.filter(id=taStavka.artikal.id).update(kolicina_na_stanju = F("kolicina_na_stanju") - 1)
 
         elif action == "dec":
@@ -248,7 +248,7 @@ def racun(request, id):
 
 
             Stavka.objects.filter(id=id1).update(kolicina=kolicinaStavka - 1)
-            Stavka.objects.filter(id=id1).update(cena=(kolicinaStavka - 1) * cenaArtikal)
+            Stavka.objects.filter(id=id1).update(cena=F("cena") - cenaArtikal)
             Artikal.objects.filter(id=taStavka.artikal.id).update(kolicina_na_stanju=F("kolicina_na_stanju") + 1)
 
         return redirect('racun', id)
@@ -265,14 +265,13 @@ def racun(request, id):
     stavke_list = []
 
     for s in stavke:
-        cena = s.kolicina * s.artikal.cena
 
         stavke_list.append({
             'id': s.id,
             'naziv': s.artikal.naziv,
             'kolicina': s.kolicina,
             'jcena': s.artikal.cena,
-            'cena': cena,
+            'cena': s.cena,
             'preostala_kolicina': s.artikal.kolicina_na_stanju
         })
 
@@ -328,7 +327,11 @@ def stavka(request, id):
             stavkaRacuna.save()
             return redirect('racun', id)
 
-        Stavka.objects.create(racun=racun, artikal=artikal, kolicina=kolicinaArtikla, cena=0)
+        cenaArtikla = artikal.cena
+        cenaStavke = cenaArtikla * kolicinaArtikla
+
+        Stavka.objects.create(racun=racun, artikal=artikal, kolicina=kolicinaArtikla, cena=cenaStavke)
+        Artikal.objects.filter(naziv=nazivArtikla).update(kolicina_na_stanju=F("kolicina_na_stanju") - kolicinaArtikla)
         return redirect('racun', id)
 
     artikli = Artikal.objects.filter(kolicina_na_stanju__gt=0)
