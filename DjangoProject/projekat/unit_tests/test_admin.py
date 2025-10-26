@@ -80,10 +80,8 @@ class UnitTestAdmin(TestCase):
         }
         response = self.client.post(url, data)
 
-        # Admin bi trebalo da bude preusmeren na pregled artikala
         self.assertRedirects(response, reverse('artikli'))
 
-        # Proveravamo da je artikal dodat i da je količina automatski 0
         art = Artikal.objects.get(naziv='Pizza')
         self.assertEqual(art.kolicina_na_stanju, 0)
         self.assertEqual(art.velicina_serviranja, '')
@@ -101,12 +99,10 @@ class UnitTestAdmin(TestCase):
         )
         url = reverse('promeni_cenu')
 
-        # Prikaz stranice za promenu cene
         response = self.client.post(url, {'id': art.id})
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'admin/promeni_cenu.html')
 
-        # Promena cene
         response2 = self.client.post(url, {'id': art.id, 'nova_cena': 150})
         self.assertRedirects(response2, reverse('artikli'))
 

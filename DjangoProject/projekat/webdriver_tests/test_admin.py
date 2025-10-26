@@ -27,7 +27,6 @@ class WebdriverTestAdmin(StaticLiveServerTestCase):
         super().tearDownClass()
 
     def setUp(self):
-        # Kreiraj admin korisnika
         self.user = User.objects.create_user(
             username="admin1",
             password="123",
@@ -38,7 +37,6 @@ class WebdriverTestAdmin(StaticLiveServerTestCase):
         )
         self.zaposleni = Zaposleni.objects.create(user=self.user, tip="A")
 
-        # Tip artikla i artikal
         self.tip = TipArtikla.objects.create(naziv="Kafa")
         self.artikal = Artikal.objects.create(
             naziv="Espresso",
@@ -100,7 +98,6 @@ class WebdriverTestAdmin(StaticLiveServerTestCase):
         self.driver.find_element(By.NAME, "username").send_keys("pera")
         self.driver.find_element(By.NAME, "password").send_keys("123")
 
-        # Tip je radio select — klikni prvu opciju ("Konobar")
         tip_radio = self.driver.find_element(By.CSS_SELECTOR, "input[name='tip'][value='K']")
         self.driver.execute_script("arguments[0].click();", tip_radio)
 
@@ -133,7 +130,6 @@ class WebdriverTestAdmin(StaticLiveServerTestCase):
         self.driver.find_element(By.NAME, "naziv").send_keys("Latte")
         self.driver.find_element(By.NAME, "cena").send_keys("250")
 
-        # odaberi tip iz dropdown-a
         select_tip = self.driver.find_element(By.NAME, "tip")
         self.driver.execute_script("arguments[0].value = arguments[1];", select_tip, str(self.tip.id))
 
